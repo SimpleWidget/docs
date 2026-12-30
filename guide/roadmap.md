@@ -464,11 +464,22 @@
 
 | 阶段 | 状态 |
 |------|------|
-| 0 规范与基线固化 | 🟡 token 管线、PR 工具、侧边栏、7 个文档页已就位；校验脚本待补 |
-| 1 三端核心修复 | 🔄 3 路并行进行中 |
+| 0 规范与基线固化 | 🟢 已完成 —— token 单一真源 + 生成/校验管线、PR 工具、文档站骨架（58 组件全可达 + 7 个指南）、CI |
+| 1 三端核心修复 | 🔄 进行中 —— React 已完成并验证；Vue 3 已完成待收尾；Vue 2 进行中 |
 | 2 一致性验收与 token 接入 | ⏸ 待阶段 1 完成 |
-| 3 文档站建设 | 🟡 骨架已就位；API 生成器、状态矩阵、迁移指南待补 |
-| 4 根目录与仓库治理 | ⏸ 待办 |
-| 5 发布与发版 | ⏸ 待办 |
-| 6 Flutter 补齐 | ⏸ 下一轮 |
+| 3 文档站建设 | 🟡 骨架 + API 表生成器已就位；状态矩阵与迁移指南已写，待最终校对 |
+| 4 根目录与仓库治理 | 🟡 根 README 已落到 docs 仓库；旧 TODO.md 已删除（被本 roadmap 取代） |
+| 5 发布与发版 | ⏸ 待办（三包 `publish --dry-run` 已通过 React 一包） |
+| 6 Flutter 补齐 | ⏸ 下一轮（Button 的两个真实 bug 与 token 接入已先行修好） |
 | 7 上游缺口组件 | ⏸ 再下一轮 |
+
+### 已开出的 PR
+
+| 仓库 | PR | 内容 |
+|---|---|---|
+| `design-tokens` | [#1](https://github.com/SimpleWidget/design-tokens/pull/1) | 生成管线 + 两处 token 值修正 |
+| `docs` | [#1](https://github.com/SimpleWidget/docs/pull/1) | 侧边栏全覆盖、指南补齐、CI、API 表生成器、roadmap |
+| `SimpleWidget_for_React` | [#1](https://github.com/SimpleWidget/SimpleWidget_for_React/pull/1) | 构建修复、行为对齐、打包成库、测试、CI |
+| `SimpleWidget_for_Flutter` | [#1](https://github.com/SimpleWidget/SimpleWidget_for_Flutter/pull/1) | Button 文字样式修复 + token 接入 |
+| `SimpleWidget_for_vue3` | 待开 | |
+| `SimpleWidget_for_vue2` | 待开 | |
