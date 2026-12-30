@@ -51,3 +51,34 @@ Display navigation path.
 | Name | Description | Type | Default |
 |------|-------------|------|---------|
 | to | Link target | `string` | - |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `separator` | `string` | `'/'` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `separator` | `String` | `'/'` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `separator` | `string` | `'/'` |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

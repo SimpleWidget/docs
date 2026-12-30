@@ -51,3 +51,37 @@ Selection is reported by the parent Menu.
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | select | Item selected | `@select` on `SMenu` | `@select` on `SMenu` | `onSelect` on `SMenu` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `index` | `string` | `''` |  |
+| `disabled` | `boolean` | `false` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `index` | `String` | `''` |  |
+| `disabled` | `Boolean` | `false` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `index` | `string` | `''` |  |
+| `disabled` | `boolean` | `false` |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

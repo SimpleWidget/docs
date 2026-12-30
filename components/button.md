@@ -106,3 +106,59 @@ Buttons are used to trigger actions.
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | click | Click event | `@click` | `@click` | `onClick` prop |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `type` | `'primary' \\| 'success' \\| 'warning' \\| 'danger' \\| 'info' \\| 'text'` | - |  |
+| `size` | `'middle' \\| 'large' \\| 'small' \\| 'mini'` | - |  |
+| `nativeType` | `'button' \\| 'submit' \\| 'reset'` | `'button'` |  |
+| `loading` | `boolean` | - |  |
+| `disabled` | `boolean` | - |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `type` | `String` | `'default'` |  |
+| `size` | `String` | `'middle'` |  |
+| `nativeType` | `String` | `'button'` |  |
+| `loading` | `Boolean` | `false` |  |
+| `disabled` | `Boolean` | `false` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `click` | `$event` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `type` | `'primary' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'text' \| 'default'` | `'default'` |  |
+| `size` | `'medium' \| 'large' \| 'small' \| 'mini' \| 'middle'` | `'middle'` |  |
+| `disabled` | `boolean` | `false` |  |
+| `loading` | `boolean` | `false` |  |
+| `nativeType` | `'button' \| 'submit' \| 'reset'` | `'button'` |  |
+| `children` | `React.ReactNode` | - |  |
+| `onClick` | `(e: React.MouseEvent) => void` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onClick` | `(e: React.MouseEvent) => void` |
+
+<!-- api:end -->

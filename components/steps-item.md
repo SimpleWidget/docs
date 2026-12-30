@@ -47,3 +47,41 @@ A step for [Steps](/components/steps). Must be used as a direct child of `SSteps
 | title | Step title | `string` (required) | - |
 | description | Step description | `string` | - |
 | status | Explicit status; overrides the status derived from the parent's `current` | `'wait' \| 'active' \| 'finish' \| 'error'` | `'wait'` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `title` | `string` | - | yes |
+| `description` | `string` | `''` |  |
+| `status` | `'wait' \\| 'active' \\| 'finish' \\| 'error'` | `undefined` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `title` | `String` | - | yes |
+| `description` | `String` | `''` |  |
+| `status` | `String` | `undefined` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `title` | `string` | - | yes |
+| `description` | `string` | - |  |
+| `status` | `StepsStatus` | - |  |
+| `index` | `number` | `0` |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

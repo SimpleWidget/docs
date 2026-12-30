@@ -21,6 +21,18 @@ jobs:
 
       - run: npm ci
 
+      # The API tables on the component pages are generated from the framework
+      # sources, so the framework repositories have to be checked out as
+      # siblings before the check can run.
+      - name: Check out the framework repositories
+        run: |
+          for repo in SimpleWidget_for_vue3 SimpleWidget_for_vue2 SimpleWidget_for_React; do
+            git clone --depth 1 "https://github.com/SimpleWidget/$repo.git" "../$repo"
+          done
+
+      - name: Check the generated API tables are up to date
+        run: npm run api:check
+
       # ignoreDeadLinks is off, so a broken internal link fails the build.
       - name: Build
         run: npm run build

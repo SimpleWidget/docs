@@ -41,3 +41,52 @@ Display calendar for date selection.
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | change | Date change | `@change` | `@change` | `onChange` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `Date` | `() => new Date()` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `change` | `date: Date` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `Date` | `() => new Date()` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `change` | `this.currentDate` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `Date` | `new Date()` |  |
+| `onChange` | `(date: Date) => void` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onChange` | `(date: Date) => void` |
+
+<!-- api:end -->

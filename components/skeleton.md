@@ -35,3 +35,45 @@ Loading skeleton component.
 | rows | Number of skeleton rows | `number` | `3` |
 | animated | Show animation | `boolean` | `true` |
 | variant | Skeleton variant | `'text' \| 'circular' \| 'rect'` | `'text'` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `variant` | `'text' \\| 'circular' \\| 'rectangular'` | `'text'` |  |
+| `width` | `string \\| number` | `'100%'` |  |
+| `height` | `string \\| number` | `'16px'` |  |
+| `lines` | `number` | `1` |  |
+| `active` | `boolean` | `true` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `variant` | `String` | `'text'` |  |
+| `width` | `[String, Number]` | `'100%'` |  |
+| `height` | `[String, Number]` | `'16px'` |  |
+| `lines` | `Number` | `1` |  |
+| `active` | `Boolean` | `true` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `variant` | `'text' \| 'circular' \| 'rectangular'` | `'text'` |  |
+| `width` | `string \| number` | `'100%'` |  |
+| `height` | `string \| number` | `'16px'` |  |
+| `lines` | `number` | `1` |  |
+| `active` | `boolean` | `true` |  |
+
+<!-- api:end -->

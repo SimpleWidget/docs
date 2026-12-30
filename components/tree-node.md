@@ -50,3 +50,42 @@ Tree node component (used within STree).
 | label | Node label | `string` | - |
 | children | Child nodes | `object[]` | - |
 | disabled | Disabled state | `boolean` | `false` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `label` | `string` | - | yes |
+| `nodeKey` | `string \\| number` | `undefined` |  |
+| `children` | `TreeNodeData[]` | `() => []` |  |
+| `disabled` | `boolean` | `false` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `label` | `String` | `''` |  |
+| `children` | `Array` | `() => []` |  |
+| `disabled` | `Boolean` | `false` |  |
+| `nodeKey` | `[String, Number]` | `undefined` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `label` | `string` | - | yes |
+| `key` | `string` | - |  |
+| `disabled` | `boolean` | `false` |  |
+| `children` | `ReactNode` | - |  |
+
+<!-- api:end -->

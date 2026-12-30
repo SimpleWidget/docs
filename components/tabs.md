@@ -58,3 +58,56 @@ Tab navigation component.
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | change | Tab change | `@change` | `@change` | `onChange` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `modelValue` | `string \\| number` | `0` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:modelValue` | `value: string \| number` |
+| `change` | `value: string \| number` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `modelValue` | `[String, Number]` | `0` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:modelValue` | `name` |
+| `change` | `name` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `string \| number` | - |  |
+| `modelValue` | `string \| number` | - |  |
+| `children` | `React.ReactNode` | - |  |
+| `onChange` | `(name: string \| number) => void` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onChange` | `(name: string \| number) => void` |
+
+<!-- api:end -->

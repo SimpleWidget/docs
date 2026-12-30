@@ -57,3 +57,73 @@ Tree structure component.
 |------|-------------|------|------|-------|
 | select | Node selection | `@select` | `@select` | `onSelect` |
 | toggle | Expand/collapse | `@toggle` | `@toggle` | `onToggle` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `data` | `TreeNodeData[]` | `() => []` |  |
+| `showCheckbox` | `boolean` | `false` |  |
+| `defaultExpandAll` | `boolean` | `false` |  |
+| `checkedKeys` | `string[]` | - |  |
+| `defaultCheckedKeys` | `string[]` | - |  |
+| `expandedKeys` | `string[]` | - |  |
+| `defaultExpandedKeys` | `string[]` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `select` | `node: TreeNodeData` |
+| `toggle` | `key: string, expanded: boolean` |
+| `check` | `node: TreeNodeData, checked: boolean` |
+| `update:checkedKeys` | `value: string[]` |
+| `update:expandedKeys` | `value: string[]` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `data` | `Array as PropType<TreeNodeData[]>` | `() => []` |  |
+| `showCheckbox` | `Boolean` | `false` |  |
+| `defaultExpandAll` | `Boolean` | `false` |  |
+| `checkedKeys` | `Array as PropType<string[]>` | `() => []` |  |
+| `onCheck` | `Function as PropType<(keys: string[]) => void>` | `undefined` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `check` | `keys` |
+| `select` | `node` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `data` | `TreeNodeData[]` | `[]` |  |
+| `showCheckbox` | `boolean` | `false` |  |
+| `defaultExpandAll` | `boolean` | `false` |  |
+| `defaultCheckedKeys` | `string[]` | `[]` |  |
+| `onSelect` | `(node: TreeNodeData) => void` | - |  |
+| `onCheck` | `(keys: string[], node: TreeNodeData) => void` | - |  |
+| `children` | `React.ReactNode` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onSelect` | `(node: TreeNodeData) => void` |
+| `onCheck` | `(keys: string[], node: TreeNodeData) => void` |
+
+<!-- api:end -->

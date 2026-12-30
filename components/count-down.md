@@ -42,3 +42,63 @@ Countdown timer display.
 |------|-------------|------|------|-------|
 | end | Countdown end | `@end` | `@end` | `onEnd` |
 | change | Time change | `@change` | `@change` | `onChange` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `time` | `number` | `0` |  |
+| `format` | `string` | `'HH:mm:ss'` |  |
+| `autoStart` | `boolean` | `true` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `finish` | - |
+| `change` | `current: number` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `time` | `Number` | `0` |  |
+| `format` | `String` | `'HH:mm:ss'` |  |
+| `autoStart` | `Boolean` | `true` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `change` | `this.currentTime` |
+| `finish` | - |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `time` | `number` | - |  |
+| `format` | `string` | - |  |
+| `autoStart` | `boolean` | - |  |
+| `onFinish` | `() => void` | - |  |
+| `onChange` | `(current: number) => void` | - |  |
+| `children` | `React.ReactNode` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onFinish` | `() => void` |
+| `onChange` | `(current: number) => void` |
+
+<!-- api:end -->

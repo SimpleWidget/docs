@@ -49,3 +49,52 @@ Badge is used to display status or count.
 | max | Max value | `number` | `99` |
 | dot | Dot mode | `boolean` | `false` |
 | show | Show/hide | `boolean` | `true` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `string \\| number` | `''` |  |
+| `max` | `number` | `99` |  |
+| `dot` | `boolean` | `false` |  |
+| `show` | `boolean` | `true` |  |
+| `type` | `'primary' \\| 'success' \\| 'warning' \\| 'danger' \\| 'info' \\| 'default'` | `'danger'` |  |
+| `background` | `string` | - |  |
+| `color` | `string` | - |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `[String, Number]` | `''` |  |
+| `max` | `Number` | `99` |  |
+| `dot` | `Boolean` | `false` |  |
+| `show` | `Boolean` | `true` |  |
+| `type` | `String` | `'danger'` |  |
+| `background` | `String` | `undefined` |  |
+| `color` | `String` | `undefined` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `string \| number` | `''` |  |
+| `max` | `number` | `99` |  |
+| `dot` | `boolean` | `false` |  |
+| `show` | `boolean` | `true` |  |
+| `type` | `BadgeType` | `'danger'` |  |
+| `background` | `string` | - |  |
+| `color` | `string` | - |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

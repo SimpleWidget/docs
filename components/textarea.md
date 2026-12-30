@@ -43,3 +43,76 @@ Multi-line text input.
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | change | Value change | `@change` | `@change` | `onChange` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `modelValue` | `string` | `''` |  |
+| `placeholder` | `string` | `''` |  |
+| `disabled` | `boolean` | `false` |  |
+| `rows` | `number` | `3` |  |
+| `maxlength` | `number` | - |  |
+| `showCount` | `boolean` | `false` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:modelValue` | `value: string` |
+| `focus` | `event: FocusEvent` |
+| `blur` | `event: FocusEvent` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `modelValue` | `String` | `''` |  |
+| `placeholder` | `String` | `''` |  |
+| `disabled` | `Boolean` | `false` |  |
+| `rows` | `Number` | `3` |  |
+| `maxlength` | `Number` | `undefined` |  |
+| `showCount` | `Boolean` | `false` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:modelValue` | `target.value` |
+| `focus` | `e` |
+| `blur` | `e` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `string` | `''` |  |
+| `placeholder` | `string` | `''` |  |
+| `disabled` | `boolean` | `false` |  |
+| `rows` | `number` | `3` |  |
+| `maxLength` | `number` | - |  |
+| `maxlength` | `number` | - |  |
+| `showCount` | `boolean` | `false` |  |
+| `onChange` | `(value: string) => void` | - |  |
+| `onFocus` | `(e: React.FocusEvent) => void` | - |  |
+| `onBlur` | `(e: React.FocusEvent) => void` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onChange` | `(value: string) => void` |
+| `onFocus` | `(e: React.FocusEvent) => void` |
+| `onBlur` | `(e: React.FocusEvent) => void` |
+
+<!-- api:end -->

@@ -64,3 +64,45 @@ Loading state component.
 | modelValue / v-model / loading | Loading state | `boolean` | `false` |
 | text | Loading text | `string` | `'Loading...'` |
 | fullscreen | Full screen loading | `boolean` | `false` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `visible` | `boolean` | `false` |  |
+| `text` | `string` | - |  |
+| `color` | `string` | - |  |
+| `fullscreen` | `boolean` | `false` |  |
+| `background` | `string` | - |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `visible` | `Boolean` | `false` |  |
+| `text` | `String` | `''` |  |
+| `color` | `String` | `''` |  |
+| `fullscreen` | `Boolean` | `false` |  |
+| `background` | `String` | `''` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `visible` | `boolean` | `false` |  |
+| `text` | `string` | `''` |  |
+| `color` | `string` | `''` |  |
+| `fullscreen` | `boolean` | `false` |  |
+| `background` | `string` | `''` |  |
+
+<!-- api:end -->

@@ -50,3 +50,64 @@ Radio button component.
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | change | Selection change | `@change` | `@change` | `onChange` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `modelValue` | `string \\| number` | - |  |
+| `label` | `string \\| number` | - |  |
+| `disabled` | `boolean` | `false` |  |
+| `border` | `boolean` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:modelValue` | `value: string \| number` |
+| `change` | `value: string \| number` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `modelValue` | `[String, Number]` | `''` |  |
+| `label` | `[String, Number]` | `''` |  |
+| `disabled` | `Boolean` | `false` |  |
+| `border` | `Boolean` | `false` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:modelValue` | `this.label` |
+| `change` | `this.label` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `string \| number` | - |  |
+| `label` | `string \| number` | - |  |
+| `disabled` | `boolean` | `false` |  |
+| `border` | `boolean` | `false` |  |
+| `children` | `React.ReactNode` | - |  |
+| `onChange` | `(value: string \| number) => void` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onChange` | `(value: string \| number) => void` |
+
+<!-- api:end -->

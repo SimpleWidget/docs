@@ -45,3 +45,48 @@ Display user avatar or fallback.
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | error | Image error | `@error` | `@error` | `onError` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `src` | `string` | - |  |
+| `alt` | `string` | - |  |
+| `size` | `'large' \\| 'middle' \\| 'small' \\| 'mini' \\| number` | `'middle'` |  |
+| `round` | `boolean` | `false` |  |
+| `fit` | `'cover' \\| 'contain' \\| 'fill' \\| 'none'` | `'cover'` |  |
+| `text` | `string` | - |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `src` | `String` | `''` |  |
+| `alt` | `String` | `''` |  |
+| `size` | `[String, Number]` | `'middle'` |  |
+| `round` | `Boolean` | `false` |  |
+| `fit` | `String` | `'cover'` |  |
+| `text` | `String` | `''` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `src` | `string` | `''` |  |
+| `alt` | `string` | `''` |  |
+| `size` | `'large' \| 'middle' \| 'small' \| 'mini' \| number` | `'middle'` |  |
+| `round` | `boolean` | `false` |  |
+| `fit` | `'cover' \| 'contain' \| 'fill' \| 'none'` | `'cover'` |  |
+| `text` | `string` | `''` |  |
+
+<!-- api:end -->

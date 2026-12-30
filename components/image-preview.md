@@ -40,3 +40,33 @@ Image preview component.
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | close | Close event | `@close` | `@close` | `onClose` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `src` | `string` | - |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `src` | `String` | `''` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `src` | `string` | `''` |  |
+
+<!-- api:end -->

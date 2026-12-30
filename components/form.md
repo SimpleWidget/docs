@@ -66,3 +66,59 @@ Form component with validation.
 |------|-------------|------|------|-------|
 | validate | Form validation | `@validate` | `@validate` | - |
 | reset | Form reset | `@reset` | `@reset` | - |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `model` | `Record<string, any>` | - |  |
+| `labelWidth` | `string \\| number` | - |  |
+| `labelPosition` | `'left' \\| 'top'` | `'left'` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `submit` | `data: any` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `model` | `Object` | `() => ({})` |  |
+| `labelWidth` | `[String, Number]` | `'80px'` |  |
+| `labelPosition` | `String` | `'left'` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `submit` | `this.formData` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `model` | `FormModel` | `{}` |  |
+| `labelWidth` | `string \| number` | `'80px'` |  |
+| `labelPosition` | `'left' \| 'top'` | `'left'` |  |
+| `onSubmit` | `(data: FormModel) => void` | - |  |
+| `children` | `React.ReactNode` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onSubmit` | `(data: FormModel) => void` |
+
+<!-- api:end -->

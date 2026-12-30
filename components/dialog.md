@@ -61,3 +61,82 @@ Modal dialog component.
 |------|-------------|------|------|-------|
 | close | Close event | `@close` | `@close` | `onClose` |
 | confirm | Confirm event | `@confirm` | `@confirm` | `onConfirm` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `visible` | `boolean` | `false` | yes |
+| `title` | `string` | - |  |
+| `width` | `string \\| number` | - |  |
+| `fullscreen` | `boolean` | `false` |  |
+| `showMask` | `boolean` | `true` |  |
+| `maskClose` | `boolean` | `true` |  |
+| `appendToBody` | `boolean` | `false` |  |
+| `showHeader` | `boolean` | `true` |  |
+| `showCloseIcon` | `boolean` | `true` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:visible` | `value: boolean` |
+| `close` | - |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `visible` | `Boolean` | `false` |  |
+| `title` | `String` | `''` |  |
+| `width` | `[String, Number]` | `undefined` |  |
+| `fullscreen` | `Boolean` | `false` |  |
+| `showMask` | `Boolean` | `true` |  |
+| `maskClose` | `Boolean` | `true` |  |
+| `appendToBody` | `Boolean` | `false` |  |
+| `showHeader` | `Boolean` | `true` |  |
+| `showCloseIcon` | `Boolean` | `true` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:visible` | `false` |
+| `close` | - |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `visible` | `boolean` | `false` | yes |
+| `title` | `string` | `''` |  |
+| `width` | `string \| number` | - |  |
+| `fullscreen` | `boolean` | `false` |  |
+| `showMask` | `boolean` | `true` |  |
+| `maskClose` | `boolean` | `true` |  |
+| `appendToBody` | `boolean` | `false` |  |
+| `showHeader` | `boolean` | `true` |  |
+| `showCloseIcon` | `boolean` | `true` |  |
+| `headerBefore` | `React.ReactNode` | - |  |
+| `headerAfter` | `React.ReactNode` | - |  |
+| `footer` | `React.ReactNode` | - |  |
+| `children` | `React.ReactNode` | - |  |
+| `onClose` | `() => void` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onClose` | `() => void` |
+
+<!-- api:end -->

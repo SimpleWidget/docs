@@ -69,3 +69,63 @@ Toggle switch component.
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | change | Switch change | `@change` | `@change` | `onChange` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `modelValue` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` |  |
+| `activeColor` | `string` | - |  |
+| `inactiveColor` | `string` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:modelValue` | `value: boolean` |
+| `change` | `value: boolean` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `modelValue` | `Boolean` | `false` |  |
+| `disabled` | `Boolean` | `false` |  |
+| `activeColor` | `String` | `undefined` |  |
+| `inactiveColor` | `String` | `undefined` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:modelValue` | `val` |
+| `change` | `val` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | `false` |  |
+| `disabled` | `boolean` | `false` |  |
+| `activeColor` | `string` | - |  |
+| `inactiveColor` | `string` | - |  |
+| `onChange` | `(value: boolean) => void` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onChange` | `(value: boolean) => void` |
+
+<!-- api:end -->

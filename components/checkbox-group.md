@@ -41,3 +41,59 @@ Group of checkboxes.
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | change | Selection change | `@change` | `@change` | `onChange` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `modelValue` | `CheckboxGroupValue[]` | `() => []` |  |
+| `disabled` | `boolean` | `false` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:modelValue` | `value: CheckboxGroupValue[]` |
+| `change` | `value: CheckboxGroupValue[]` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `modelValue` | `Array as () => string[]` | `() => []` |  |
+| `disabled` | `Boolean` | `false` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:modelValue` | `val` |
+| `change` | `val` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `string[]` | - |  |
+| `modelValue` | `string[]` | - |  |
+| `disabled` | `boolean` | `false` |  |
+| `onChange` | `(value: string[]) => void` | - |  |
+| `children` | `React.ReactNode` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onChange` | `(value: string[]) => void` |
+
+<!-- api:end -->

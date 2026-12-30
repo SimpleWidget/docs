@@ -84,3 +84,40 @@ Options emit selection through the parent Select rather than on their own — li
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | change | Option selected | `@change` on `SSelect` | `@change` on `SSelect` | `onChange` on `SSelect` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `string \\| number` | - |  |
+| `label` | `string` | - |  |
+| `disabled` | `boolean` | `false` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `[String, Number]` | `''` |  |
+| `label` | `String` | `''` |  |
+| `disabled` | `Boolean` | `false` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `string \| number` | - | yes |
+| `label` | `string` | - |  |
+| `disabled` | `boolean` | `false` |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

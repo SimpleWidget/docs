@@ -57,3 +57,76 @@ Confirmation dialog.
 |------|-------------|------|------|-------|
 | confirm | Confirm event | `@confirm` | `@confirm` | `onConfirm` |
 | cancel | Cancel event | `@cancel` | `@cancel` | `onCancel` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `show` | `boolean` | `false` |  |
+| `title` | `string` | - |  |
+| `content` | `string` | - |  |
+| `confirmText` | `string` | `'确定'` |  |
+| `cancelText` | `string` | `'取消'` |  |
+| `onConfirm` | `() => void \\| Promise<void>` | - |  |
+| `onCancel` | `() => void \\| Promise<void>` | - |  |
+| `onClose` | `() => void` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:show` | `value: boolean` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `show` | `Boolean` | `false` |  |
+| `title` | `String` | `''` |  |
+| `content` | `String` | `''` |  |
+| `confirmText` | `String` | `'确定'` |  |
+| `cancelText` | `String` | `'取消'` |  |
+| `onConfirm` | `Function as PropType<() => void \\| Promise<void>>` | `undefined` |  |
+| `onCancel` | `Function as PropType<() => void \\| Promise<void>>` | `undefined` |  |
+| `onClose` | `Function as PropType<() => void>` | `undefined` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:show` | `false` |
+| `confirm` | - |
+| `cancel` | - |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `show` | `boolean` | `false` |  |
+| `title` | `string` | `''` |  |
+| `content` | `string` | `''` |  |
+| `confirmText` | `string` | `'确定'` |  |
+| `cancelText` | `string` | `'取消'` |  |
+| `onConfirm` | `() => void \| Promise<void>` | - |  |
+| `onCancel` | `() => void \| Promise<void>` | - |  |
+| `onClose` | `() => void` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onConfirm` | `() => void \| Promise<void>` |
+| `onCancel` | `() => void \| Promise<void>` |
+| `onClose` | `() => void` |
+
+<!-- api:end -->

@@ -43,3 +43,68 @@ Number input component.
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | change | Value change | `@change` | `@change` | `onChange` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `modelValue` | `number` | `0` |  |
+| `min` | `number` | `-Infinity` |  |
+| `max` | `number` | `Infinity` |  |
+| `step` | `number` | `1` |  |
+| `disabled` | `boolean` | `false` |  |
+| `size` | `'large' \\| 'middle' \\| 'small' \\| 'mini'` | `'middle'` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:modelValue` | `value: number` |
+| `change` | `value: number` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `Number` | `0` |  |
+| `min` | `Number` | `-Infinity` |  |
+| `max` | `Number` | `Infinity` |  |
+| `step` | `Number` | `1` |  |
+| `disabled` | `Boolean` | `false` |  |
+| `size` | `String` | `'middle'` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `change` | `newVal` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `number` | `0` |  |
+| `onChange` | `(value: number) => void` | - |  |
+| `min` | `number` | `-Infinity` |  |
+| `max` | `number` | `Infinity` |  |
+| `step` | `number` | `1` |  |
+| `disabled` | `boolean` | `false` |  |
+| `size` | `'large' \| 'middle' \| 'small' \| 'mini'` | `'middle'` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onChange` | `(value: number) => void` |
+
+<!-- api:end -->
