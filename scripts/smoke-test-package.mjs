@@ -53,10 +53,23 @@ try {
 
   // 2. install into a throwaway project
   writeFileSync(join(work, 'package.json'), JSON.stringify({ name: 'consumer', version: '1.0.0', type: 'module' }));
-  const peers = Object.keys(pkg.peerDependencies || {});
-  const installArgs = ['install', join(work, tarball), ...peers.map((p) => `${p}@latest`)];
+  const peers = Object.entries(pkg.peerDependencies || {});
+
+  /**
+   * Picks a version that satisfies the peer range. An open-ended range such
+   * as ">=17.0.0" takes the latest release; a bounded range such as
+   * "^2.6.14 || ^2.7.0" takes the major version it names — installing the
+   * latest `vue` would pull in Vue 3 and fail to satisfy a Vue 2 package.
+   */
+  const peerSpecifier = (name, range) => {
+    if (/^\s*>=/.test(range) || !/\d+\.\d+/.test(range)) return `${name}@latest`;
+    const major = range.match(/(\d+)\./)[1];
+    return `${name}@${major}`;
+  };
+
+  const installArgs = ['install', join(work, tarball), ...peers.map(([n, r]) => peerSpecifier(n, r))];
   run('npm', installArgs, { cwd: work, stdio: 'pipe' });
-  console.log(`  installed with peers: ${peers.join(', ') || '(none)'}`);
+  console.log(`  installed with peers: ${peers.map(([n, r]) => `${n}@${r}`).join(', ') || '(none)'}`);
 
   // 3. import and check the exports
   const installed = join(work, 'node_modules', pkg.name);
@@ -93,7 +106,11 @@ try {
     console.error('  FAIL      dist/style.css is missing from the package');
   } else {
     const css = readFileSync(cssPath, 'utf8');
-    const refs = [...css.matchAll(/url\(([^)'\"]+)\)/g)].map((m) => m[1]).filter((u) => !u.startsWith('data:'));
+    // The url may be quoted — url("assets/x.woff") — so the quotes are part
+    // of the syntax, not the reference.
+    const refs = [...css.matchAll(/url\(\s*['"]?([^)'"]+)['"]?\s*\)/g)]
+      .map((m) => m[1].trim())
+      .filter((u) => u && !u.startsWith('data:') && !u.startsWith('#'));
     let missingAssets = 0;
     for (const ref of refs) {
       const asset = resolve(join(installed, 'dist'), ref.replace(/^\.\//, ''));
