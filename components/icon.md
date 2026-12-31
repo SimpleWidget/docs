@@ -34,11 +34,8 @@ Icon component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| name | Icon name | `string` | - |
-| size | Icon size | `string \| number` | `'16'` |
-| color | Icon color | `string` | `'inherit'` |
-| spin | Rotating animation | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `name` | Icon name | `string` | - |
 
 ## API
 

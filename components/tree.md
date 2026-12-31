@@ -46,10 +46,14 @@ Tree structure component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| data | Tree data | `object[]` | `[]` |
-| expandedKeys | Expanded keys | `string[]` | `[]` |
-| checkable | Show checkboxes | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `data` | Tree data | `TreeNodeData[]` | `() => []` |
+| `showCheckbox` | Show checkboxes | `boolean` | `false` |
+| `defaultExpandAll` | Expand all nodes by default | `boolean` | `false` |
+| `checkedKeys` | Checked node keys | `string[]` | - |
+| `defaultCheckedKeys` | Initially checked node keys | `string[]` | - |
+| `expandedKeys` | Expanded keys | `string[]` | - |
+| `defaultExpandedKeys` | Initially expanded node keys | `string[]` | - |
 
 ## Events
 

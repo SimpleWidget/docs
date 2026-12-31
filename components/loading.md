@@ -60,10 +60,12 @@ Loading state component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / loading | Loading state | `boolean` | `false` |
-| text | Loading text | `string` | `'Loading...'` |
-| fullscreen | Full screen loading | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `visible` | Show the loading indicator | `boolean` | `false` |
+| `text` | Loading text | `string` | - |
+| `color` | Spinner color | `string` | - |
+| `fullscreen` | Full screen loading | `boolean` | `false` |
+| `background` | Background color | `string` | - |
 
 ## API
 

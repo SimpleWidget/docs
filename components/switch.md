@@ -57,12 +57,11 @@ Toggle switch component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / checked | Switch state | `boolean` | `false` |
-| disabled | Disabled state | `boolean` | `false` |
-| size | Switch size | `'large' \| 'middle' \| 'small'` | `'middle'` |
-| activeText | Active text | `string` | - |
-| inactiveText | Inactive text | `string` | - |
+| --- | --- | --- | --- |
+| `modelValue` | Checked state | `boolean` | `false` |
+| `disabled` | Disabled state | `boolean` | `false` |
+| `activeColor` | Color when checked | `string` | - |
+| `inactiveColor` | Color when unchecked | `string` | - |
 
 ## Events
 

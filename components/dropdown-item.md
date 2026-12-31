@@ -43,8 +43,8 @@ An item for [Dropdown](/components/dropdown).
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `disabled` | Disabled state | `boolean` | `false` |
 
 ## Events
 

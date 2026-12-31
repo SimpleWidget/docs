@@ -31,12 +31,13 @@ Multi-line text input.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / value | Text value | `string` | `''` |
-| placeholder | Placeholder text | `string` | - |
-| disabled | Disabled state | `boolean` | `false` |
-| rows | Number of rows | `number` | `4` |
-| maxlength | Maximum length | `number` | - |
+| --- | --- | --- | --- |
+| `modelValue` | Current value | `string` | `''` |
+| `placeholder` | Placeholder text | `string` | `''` |
+| `disabled` | Disabled state | `boolean` | `false` |
+| `rows` | Number of rows | `number` | `3` |
+| `maxlength` | Maximum length | `number` | - |
+| `showCount` | Show the character count | `boolean` | `false` |
 
 ## Events
 

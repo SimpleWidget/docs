@@ -37,10 +37,14 @@ Display important messages to users.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| type | Alert type | `'success' \| 'warning' \| 'error' \| 'info'` | `'info'` |
-| title | Alert title | `string` | - |
-| closable | Show close button | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `type` | Alert type | `'default' \\| 'primary' \\| 'success' \\| 'danger' \\| 'warning' \\| 'info'` | `'default'` |
+| `title` | Alert title | `string` | - |
+| `close` | Show close button | `boolean` | `false` |
+| `simple` | Simple style | `boolean` | `false` |
+| `center` | Center the content | `boolean` | `false` |
+| `round` | Round style | `boolean` | `false` |
+| `fixed` | Fixed position | `boolean` | `false` |
 
 ## Events
 

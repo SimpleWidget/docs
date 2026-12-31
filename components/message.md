@@ -65,10 +65,13 @@ SMessage.error('Error occurred')
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| type | Message type | `'success' \| 'warning' \| 'error' \| 'info'` | `'info'` |
-| message | Message content | `string` | - |
-| duration | Display duration (ms) | `number` | `3000` |
+| --- | --- | --- | --- |
+| `message` | Message content | `string \\| object` | - |
+| `type` | Message type | `'default' \\| 'primary' \\| 'success' \\| 'danger' \\| 'warning'` | `'default'` |
+| `close` | Show close button | `boolean` | `false` |
+| `duration` | Display duration (ms) | `number` | `2500` |
+| `round` | Round style | `boolean` | `false` |
+| `placement` | Position on the screen | `'top' \\| 'top-left' \\| 'top-right' \\| 'bottom' \\| 'bottom-left' \\| 'bottom-right'` | `'top'` |
 
 ## API
 

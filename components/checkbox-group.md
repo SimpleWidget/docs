@@ -31,10 +31,9 @@ Group of checkboxes.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / value | Selected values | `string[]` | `[]` |
-| options | Options array | `string[] \| object[]` | `[]` |
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `modelValue` | Selected values | `CheckboxGroupValue[]` | `() => []` |
+| `disabled` | Disabled state | `boolean` | `false` |
 
 ## Events
 

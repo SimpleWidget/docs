@@ -40,9 +40,9 @@ A tab for [Tabs](/components/tabs). Must be used as a direct child of `STabs`.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| label | Tab label shown in the navigation bar | `string` (required) | - |
-| name | Tab identifier; matched against the parent's value | `string \| number` | `0` |
+| --- | --- | --- | --- |
+| `label` | Tab label shown in the navigation bar | `string` | - |
+| `name` | Tab identifier; matched against the parent's value | `string \\| number` | `0` |
 
 ## API
 

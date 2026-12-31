@@ -95,11 +95,12 @@ Buttons are used to trigger actions.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| type | Button type | `'primary' \| 'success' \| 'danger' \| 'warning' \| 'info' \| 'default'` | `'default'` |
-| size | Button size | `'large' \| 'middle' \| 'small' \| 'mini'` | `'middle'` |
-| disabled | Disabled state | `boolean` | `false` |
-| nativeType | Native button type | `'button' \| 'submit' \| 'reset'` | `'button'` |
+| --- | --- | --- | --- |
+| `type` | Button type | `'primary' \\| 'success' \\| 'warning' \\| 'danger' \\| 'info' \\| 'text'` | - |
+| `size` | Button size | `'middle' \\| 'large' \\| 'small' \\| 'mini'` | - |
+| `nativeType` | Native button type | `'button' \\| 'submit' \\| 'reset'` | `'button'` |
+| `loading` | Loading state | `boolean` | - |
+| `disabled` | Disabled state | `boolean` | - |
 
 ## Events
 

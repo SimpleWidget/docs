@@ -34,9 +34,9 @@ Content separator line.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| direction | Separator direction | `'horizontal' \| 'vertical'` | `'horizontal'` |
-| contentPosition | Content position | `'left' \| 'center' \| 'right'` | `'center'` |
+| --- | --- | --- | --- |
+| `direction` | Separator direction | `'horizontal' \\| 'vertical'` | `'horizontal'` |
+| `color` | Divider color | `string` | `'#e0e0e0'` |
 
 ## API
 

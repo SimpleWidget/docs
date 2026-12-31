@@ -43,11 +43,12 @@ Page navigation component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / currentPage | Current page | `number` | `1` |
-| total | Total items | `number` | `0` |
-| pageSize | Items per page | `number` | `10` |
-| pageSizes | Page size options | `number[]` | `[10, 20, 50, 100]` |
+| --- | --- | --- | --- |
+| `total` | Total items | `number` | - |
+| `current` | Current page number | `number` | `1` |
+| `pageSize` | Items per page | `number` | `10` |
+| `pageSelect` | Page size options | `number[]` | `() => []` |
+| `showJumpSearch` | Show the jump-to-page input | `boolean` | `false` |
 
 ## Events
 

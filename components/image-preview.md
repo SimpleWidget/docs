@@ -31,9 +31,8 @@ Image preview component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / visible | Visibility state | `boolean` | `false` |
-| src | Image URL | `string` | - |
+| --- | --- | --- | --- |
+| `src` | Image URL | `string` | - |
 
 ## Events
 

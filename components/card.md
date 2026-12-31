@@ -37,10 +37,13 @@ Container for grouped content.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| title | Card title | `string` | - |
-| shadow | Shadow style | `'always' \| 'hover' \| 'never'` | `'always'` |
-| bodyPadding | Body padding | `string` | `'20px'` |
+| --- | --- | --- | --- |
+| `title` | Card title | `string` | - |
+| `round` | Round style | `boolean` | `false` |
+| `padding` | Body padding | `string \\| number` | `16` |
+| `shadow` | Shadow style | `'hover' \\| 'always'` | - |
+| `close` | Show close button | `boolean` | `false` |
+| `titleBold` | Bold title | `boolean` | `false` |
 
 ## Slots
 

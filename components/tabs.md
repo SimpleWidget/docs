@@ -40,10 +40,8 @@ Tab navigation component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / activeTab | Active tab name | `string` | - |
-| type | Tab type | `'line' \| 'card'` | `'line'` |
-| position | Tab position | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` |
+| --- | --- | --- | --- |
+| `modelValue` | Active tab name | `string \\| number` | `0` |
 
 ## TabsItem Props
 

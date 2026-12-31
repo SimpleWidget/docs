@@ -31,9 +31,9 @@ Empty state display.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| image | Custom image URL | `string` | - |
-| description | Description text | `string` | `'No data'` |
+| --- | --- | --- | --- |
+| `content` | Empty state text | `string` | - |
+| `imageSize` | Image size | `string \\| number` | `60` |
 
 ## API
 

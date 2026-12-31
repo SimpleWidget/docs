@@ -66,11 +66,12 @@ Select one or more options.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / checked | Checked state | `boolean` | `false` |
-| label | Checkbox label | `string` | - |
-| disabled | Disabled state | `boolean` | `false` |
-| value | Checkbox value (in group) | `string \| number` | - |
+| --- | --- | --- | --- |
+| `modelValue` | Checked state | `boolean \\| CheckboxValue[]` | `false` |
+| `label` | Checkbox label | `string \\| number \\| boolean` | - |
+| `disabled` | Disabled state | `boolean` | - |
+| `border` | Border style | `boolean` | - |
+| `showLabel` | Show the label text | `boolean` | `true` |
 
 ## Events
 

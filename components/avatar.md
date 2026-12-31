@@ -34,11 +34,13 @@ Display user avatar or fallback.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| src | Image URL | `string` | - |
-| name | Display name | `string` | - |
-| size | Avatar size | `'large' \| 'middle' \| 'small'` | `'middle'` |
-| shape | Shape | `'circle' \| 'square'` | `'circle'` |
+| --- | --- | --- | --- |
+| `src` | Image URL | `string` | - |
+| `alt` | Alt text | `string` | - |
+| `size` | Avatar size | `'large' \\| 'middle' \\| 'small' \\| 'mini' \\| number` | `'middle'` |
+| `round` | Round style | `boolean` | `false` |
+| `fit` | Object-fit mode | `'cover' \\| 'contain' \\| 'fill' \\| 'none'` | `'cover'` |
+| `text` | Text shown when no image is available | `string` | - |
 
 ## Events
 

@@ -43,12 +43,14 @@ Badge is used to display status or count.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| value | Badge value | `string \| number` | `''` |
-| type | Badge type | `'primary' \| 'success' \| 'danger' \| 'warning' \| 'info'` | `'danger'` |
-| max | Max value | `number` | `99` |
-| dot | Dot mode | `boolean` | `false` |
-| show | Show/hide | `boolean` | `true` |
+| --- | --- | --- | --- |
+| `value` | Badge value | `string \\| number` | `''` |
+| `max` | Max value | `number` | `99` |
+| `dot` | Dot mode | `boolean` | `false` |
+| `show` | Show/hide | `boolean` | `true` |
+| `type` | Badge type | `'primary' \\| 'success' \\| 'warning' \\| 'danger' \\| 'info' \\| 'default'` | `'danger'` |
+| `background` | Background color | `string` | - |
+| `color` | Text color | `string` | - |
 
 ## API
 

@@ -57,13 +57,31 @@ Text input component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model | Input value | `string` | `''` |
-| type | Input type | `'text' \| 'password' \| 'number'` | `'text'` |
-| placeholder | Placeholder text | `string` | - |
-| disabled | Disabled state | `boolean` | `false` |
-| clearable | Show clear button | `boolean` | `false` |
-| size | Input size | `'large' \| 'middle' \| 'small'` | `'middle'` |
+| --- | --- | --- | --- |
+| `modelValue` | Current value | `string \\| number` | `''` |
+| `type` | Input type | `'text' \\| 'password' \\| 'number'` | `'text'` |
+| `size` | Input size | `'large' \\| 'middle' \\| 'small' \\| 'mini'` | `'middle'` |
+| `disabled` | Disabled state | `boolean` | `false` |
+| `readonly` | Read-only state | `boolean` | `false` |
+| `autofocus` | Focus on mount | `boolean` | `false` |
+| `name` | Input name | `string` | `'sw-input'` |
+| `placeholder` | Placeholder text | `string` | `''` |
+| `clear` | Show clear button | `boolean` | `false` |
+| `showPassword` | Show password toggle | `boolean` | `false` |
+| `search` | Show search button | `boolean` | `false` |
+| `maxLength` | Maximum length | `number` | - |
+| `max` | Maximum value | `number` | - |
+| `min` | Minimum value | `number` | - |
+| `icon` | Prefix icon name | `string` | - |
+| `width` | Input width | `string \\| number` | `undefined` |
+| `height` | Input height | `string \\| number` | `undefined` |
+| `onInput` | Called on every keystroke | `(val: string \\| number) => void` | - |
+| `onChange` | Called when the value is committed | `(val: string \\| number) => void` | - |
+| `onFocus` | Called on focus | `(e: FocusEvent) => void` | - |
+| `onBlur` | Called on blur | `(e: FocusEvent) => void` | - |
+| `onEnter` | Called when the Enter key is pressed | `(e: KeyboardEvent) => void` | - |
+| `onSearch` | Called when the search button is clicked | `(val: string \\| number) => void` | - |
+| `onClear` | Called when the value is cleared | `() => void` | - |
 
 ## Events
 

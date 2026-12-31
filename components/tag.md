@@ -37,11 +37,18 @@ Tags are used to categorize or mark items.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| type | Tag type | `'primary' \| 'success' \| 'danger' \| 'warning' \| 'info' \| 'default'` | `'primary'` |
-| size | Tag size | `'large' \| 'middle' \| 'small' \| 'mini'` | `'middle'` |
-| closable | Show close button | `boolean` | `false` |
-| round | Round style | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `type` | Tag type | `'primary' \\| 'success' \\| 'warning' \\| 'danger' \\| 'info' \\| 'default'` | `'primary'` |
+| `size` | Tag size | `'large' \\| 'middle' \\| 'small' \\| 'mini'` | `'middle'` |
+| `close` | Show close button | `boolean` | `false` |
+| `round` | Round style | `boolean` | `false` |
+| `simple` | Simple style | `boolean` | `false` |
+| `block` | Block display | `boolean` | `false` |
+| `line` | Line style | `boolean` | `false` |
+| `background` | Background color | `string` | - |
+| `color` | Text color | `string` | - |
+| `onClose` | Called when the close icon is clicked | `(e: MouseEvent) => void` | - |
+| `onClick` | Called when the tag is clicked | `(e: MouseEvent) => void` | - |
 
 ## Events
 

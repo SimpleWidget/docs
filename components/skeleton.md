@@ -31,10 +31,12 @@ Loading skeleton component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| rows | Number of skeleton rows | `number` | `3` |
-| animated | Show animation | `boolean` | `true` |
-| variant | Skeleton variant | `'text' \| 'circular' \| 'rect'` | `'text'` |
+| --- | --- | --- | --- |
+| `variant` | Skeleton variant | `'text' \\| 'circular' \\| 'rectangular'` | `'text'` |
+| `width` | Placeholder width | `string \\| number` | `'100%'` |
+| `height` | Placeholder height | `string \\| number` | `'16px'` |
+| `lines` | Number of rows | `number` | `1` |
+| `active` | Animated loading state | `boolean` | `true` |
 
 ## API
 

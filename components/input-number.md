@@ -31,12 +31,13 @@ Number input component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / value | Current value | `number` | `0` |
-| min | Minimum value | `number` | `-Infinity` |
-| max | Maximum value | `number` | `Infinity` |
-| step | Step value | `number` | `1` |
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `modelValue` | Current value | `number` | `0` |
+| `min` | Minimum value | `number` | `-Infinity` |
+| `max` | Maximum value | `number` | `Infinity` |
+| `step` | Step value | `number` | `1` |
+| `disabled` | Disabled state | `boolean` | `false` |
+| `size` | Input size | `'large' \\| 'middle' \\| 'small' \\| 'mini'` | `'middle'` |
 
 ## Events
 

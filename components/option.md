@@ -72,10 +72,10 @@ An option for [Select](/components/select). Must be used as a direct child of `S
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| value | Option value | `string \| number` | - |
-| label | Display label; falls back to `value` | `string` | - |
-| disabled | Disabled state; also inherits the Select's `disabled` | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `value` | Option value | `string \\| number` | - |
+| `label` | Display label; falls back to `value` | `string` | - |
+| `disabled` | Disabled state; also inherits the Select's `disabled` | `boolean` | `false` |
 
 ## Events
 

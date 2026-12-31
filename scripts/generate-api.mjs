@@ -375,6 +375,60 @@ function renderComponent(parsed) {
   return parts.join('\n');
 }
 
+/**
+ * Rewrites the hand-written props table so that it matches the source.
+ *
+ * The table is where the descriptions live — they cannot be derived from
+ * the code — but the list of props and their types had drifted: pages
+ * documented props that no longer exist, and omitted props that did.
+ *
+ * The descriptions are preserved. A prop that has disappeared is dropped, a
+ * prop that has appeared is added with an empty description for someone to
+ * fill in.
+ */
+function syncPropsTable(page, source) {
+  const body = readFileSync(page, 'utf8');
+  const heading = body.indexOf('## Props');
+  if (heading === -1) return null;
+
+  const rest = body.slice(heading);
+  const nextHeading = rest.indexOf('\n## ');
+  const tableEnd = nextHeading === -1 ? rest.length : nextHeading;
+  const table = rest.slice(0, tableEnd);
+
+  // The descriptions that are already written.
+  const descriptions = new Map();
+  for (const row of table.split('\n')) {
+    const cells = row.split('|').map((c) => c.trim());
+    // | name | description | type | default |  ->  ['', name, description, ...]
+    if (cells.length < 3) continue;
+    const name = cells[1];
+    if (!name || name === 'Name' || name.startsWith('-')) continue;
+    descriptions.set(name.replace(/`/g, ''), cells[2]);
+  }
+
+  const rows = source.map((p) => ({
+    name: `\`${p.name}\``,
+    description: descriptions.get(p.name) || '',
+    type: p.type && p.type !== '-' ? `\`${p.type}\`` : '-',
+    default: p.default ? `\`${p.default}\`` : '-',
+  }));
+
+  const rendered = renderTable(rows, [
+    { key: 'name', label: 'Name' },
+    { key: 'description', label: 'Description' },
+    { key: 'type', label: 'Type' },
+    { key: 'default', label: 'Default' },
+  ]);
+
+  const replacement = `## Props\n\n${rendered}`;
+  return {
+    next: body.slice(0, heading) + replacement + rest.slice(tableEnd),
+    added: rows.filter((r) => !descriptions.has(r.name.replace(/`/g, ''))).map((r) => r.name),
+    removed: [...descriptions.keys()].filter((k) => !source.some((p) => p.name === k)),
+  };
+}
+
 /* ------------------------------------------------------------------ *
  * main
  * ------------------------------------------------------------------ */
@@ -387,6 +441,9 @@ const names = [];
     }
   }
 }
+
+const needsDescription = [];
+const removedProps = [];
 
 console.log(`Generating API tables for ${names.length} components\n`);
 
@@ -423,6 +480,24 @@ for (const name of names) {
     next = `${current.trimEnd()}\n\n## API\n\n${START}\n\n${inner}\n${END}\n`;
   }
 
+  // Bring the hand-written props table in line with the source as well.
+  if (parsed.vue3 && parsed.vue3.props.length) {
+    const synced = syncPropsTable(page, parsed.vue3.props);
+    if (synced) {
+      if (synced.added.length) {
+        needsDescription.push(
+          ...synced.added.map((n) => `${name}: ${n.replace(/`/g, '')}`)
+        );
+      }
+      if (synced.removed.length) {
+        removedProps.push(
+          ...synced.removed.map((n) => `${name}: ${n}`)
+        );
+      }
+      next = synced.next;
+    }
+  }
+
   if (next === current) continue;
 
   if (check) {
@@ -432,6 +507,16 @@ for (const name of names) {
     writeFileSync(page, next, 'utf8');
     console.log(`  written  components/${name}.md`);
   }
+}
+
+if (removedProps.length) {
+  console.log('\nProps that were documented but do not exist in the source (removed):');
+  for (const line of removedProps) console.log(`  ${line}`);
+}
+
+if (needsDescription.length) {
+  console.log('\nProps that exist in the source but have no description yet:');
+  for (const line of needsDescription) console.log(`  ${line}`);
 }
 
 console.log('');

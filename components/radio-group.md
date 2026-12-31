@@ -31,11 +31,9 @@ Group of radio buttons.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / value | Selected value | `string \| number` | - |
-| options | Options array | `string[] \| number[]` | `[]` |
-| disabled | Disabled state | `boolean` | `false` |
-| size | Group size | `'large' \| 'middle' \| 'small'` | `'middle'` |
+| --- | --- | --- | --- |
+| `modelValue` | Selected value | `string \\| number` | `''` |
+| `disabled` | Disabled state | `boolean` | `false` |
 
 ## Events
 

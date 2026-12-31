@@ -72,14 +72,17 @@ Data table component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| data | Table data array | `object[]` | `[]` |
-| columns | Column definitions | `object[]` | `[]` |
-| align | Table alignment | `'left' \| 'center' \| 'right'` | `'left'` |
-| border | Show border | `boolean` | `false` |
-| stripe | Show stripe | `boolean` | `false` |
-| select | Enable selection | `boolean` | `false` |
-| num | Show row number | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `data` | Table data array | `Record<string, any>[]` | `() => []` |
+| `columns` | Column definitions | `TableColumn[]` | `() => []` |
+| `align` | Table alignment | `'left' \\| 'center' \\| 'right'` | `'left'` |
+| `border` | Show border | `boolean` | `false` |
+| `stripe` | Show stripe | `boolean` | `false` |
+| `hover` | Highlight rows on hover | `boolean` | `true` |
+| `select` | Enable selection | `boolean` | `false` |
+| `num` | Show row number | `boolean` | `false` |
+| `height` | Table height | `string \\| number` | - |
+| `maxHeight` | Maximum table height | `string \\| number` | - |
 
 ## Column Props
 

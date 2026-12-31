@@ -40,9 +40,9 @@ Spacing component between elements.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| size | Space size | `'large' \| 'middle' \| 'small'` | `'middle'` |
-| direction | Spacing direction | `'horizontal' \| 'vertical'` | `'horizontal'` |
+| --- | --- | --- | --- |
+| `size` | Space size | `'small' \\| 'middle' \\| 'large'` | `'middle'` |
+| `direction` | Spacing direction | `'horizontal' \\| 'vertical'` | `'horizontal'` |
 
 ## API
 

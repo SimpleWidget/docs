@@ -40,9 +40,9 @@ An item for [Menu](/components/menu). Injects the menu context to render the act
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| index | Unique identifier; the value reported to `select` | `string` | `''` |
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `index` | Unique identifier; the value reported to `select` | `string` | `''` |
+| `disabled` | Disabled state | `boolean` | `false` |
 
 ## Events
 

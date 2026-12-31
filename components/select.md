@@ -66,13 +66,13 @@ Select component for choosing from options.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model | Selected value | `string \| number` | - |
-| placeholder | Placeholder text | `string` | - |
-| disabled | Disabled state | `boolean` | `false` |
-| clearable | Show clear button | `boolean` | `false` |
-| filterable | Enable search | `boolean` | `false` |
-| size | Select size | `'large' \| 'middle' \| 'small'` | `'middle'` |
+| --- | --- | --- | --- |
+| `modelValue` | Selected value | `string \\| number` | `''` |
+| `placeholder` | Placeholder text | `string` | `'请选择'` |
+| `disabled` | Disabled state | `boolean` | `false` |
+| `clearable` | Show clear button | `boolean` | `false` |
+| `filterable` | Enable search | `boolean` | `false` |
+| `size` | Select size | `'large' \\| 'middle' \\| 'small' \\| 'mini'` | `'middle'` |
 
 ## Events
 

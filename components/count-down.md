@@ -31,10 +31,10 @@ Countdown timer display.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| time | Time in milliseconds | `number` | `0` |
-| format | Format string | `string` | `'HH:mm:ss'` |
-| autoStart | Auto start countdown | `boolean` | `true` |
+| --- | --- | --- | --- |
+| `time` | Time in milliseconds | `number` | `0` |
+| `format` | Format string | `string` | `'HH:mm:ss'` |
+| `autoStart` | Auto start countdown | `boolean` | `true` |
 
 ## Events
 

@@ -34,11 +34,12 @@ Progress indicator component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| percentage | Progress percentage | `number` | `0` |
-| type | Progress type | `'line' \| 'circle' \| 'dashboard'` | `'line'` |
-| strokeWidth | Stroke width | `number` | `6` |
-| color | Progress color | `string` | - |
+| --- | --- | --- | --- |
+| `percentage` | Progress percentage | `number` | `0` |
+| `type` | Progress type | `'default' \\| 'primary' \\| 'success' \\| 'danger' \\| 'warning' \\| 'info'` | `'primary'` |
+| `height` | Bar height | `string \\| number` | - |
+| `showText` | Show the percentage text | `boolean` | `true` |
+| `stripe` | Striped bar | `boolean` | `false` |
 
 ## API
 

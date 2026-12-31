@@ -46,11 +46,10 @@ Form component with validation.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| model | Form data object | `object` | - |
-| rules | Validation rules | `object` | - |
-| labelWidth | Label width | `string` | - |
-| labelPosition | Label position | `'left' \| 'right' \| 'top'` | `'right'` |
+| --- | --- | --- | --- |
+| `model` | Form data object | `Record<string, any>` | - |
+| `labelWidth` | Label width | `string \\| number` | - |
+| `labelPosition` | Label position | `'left' \\| 'top'` | `'left'` |
 
 ## FormItem Props
 

@@ -31,12 +31,9 @@ Date selection component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / value | Selected date | `Date` | - |
-| placeholder | Placeholder text | `string` | `'Select date'` |
-| disabled | Disabled state | `boolean` | `false` |
-| clearable | Show clear button | `boolean` | `true` |
-| format | Date format | `string` | `'YYYY-MM-DD'` |
+| --- | --- | --- | --- |
+| `modelValue` | Selected date | `string` | - |
+| `placeholder` | Placeholder text | `string` | `'请选择日期'` |
 
 ## Events
 

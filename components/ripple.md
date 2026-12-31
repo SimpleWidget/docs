@@ -37,9 +37,13 @@ Ripple effect component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| color | Ripple color | `string` | `'rgba(255,255,255,0.3)'` |
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `ripplesColor` | Ripple color | `string` | `''` |
+| `duration` | Animation duration (ms) | `number` | `400` |
+| `type` | Ripple color preset | `'default' \\| 'primary' \\| 'success' \\| 'danger' \\| 'warning' \\| 'info'` | `'default'` |
+| `disabled` | Disabled state | `boolean` | `false` |
+| `startOpacity` | Opacity at the start of the animation | `number` | `0.6` |
+| `endOpacity` | Opacity at the end of the animation | `number` | `0` |
 
 ## API
 

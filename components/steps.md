@@ -43,10 +43,8 @@ Step progress indicator.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| current | Current step | `number` | `0` |
-| direction | Step direction | `'horizontal' \| 'vertical'` | `'horizontal'` |
-| size | Steps size | `'large' \| 'middle' \| 'small'` | `'middle'` |
+| --- | --- | --- | --- |
+| `current` | Current step | `number` | `1` |
 
 ## API
 

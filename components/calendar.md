@@ -31,10 +31,8 @@ Display calendar for date selection.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / value | Selected date | `Date` | - |
-| minDate | Minimum date | `Date` | - |
-| maxDate | Maximum date | `Date` | - |
+| --- | --- | --- | --- |
+| `value` | Selected date | `Date` | `() => new Date()` |
 
 ## Events
 

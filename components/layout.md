@@ -18,8 +18,8 @@ Layout container component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| direction | Direction | `'vertical' \| 'horizontal'` | `'horizontal'` |
+| --- | --- | --- | --- |
+| `direction` | Direction | `'horizontal' \\| 'vertical'` | `'horizontal'` |
 
 ## Sider Props
 

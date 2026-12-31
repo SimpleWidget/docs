@@ -40,9 +40,9 @@ Navigation menu component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| defaultActive | Default active index | `string` | - |
-| mode | Menu mode | `'horizontal' \| 'vertical'` | `'vertical'` |
+| --- | --- | --- | --- |
+| `mode` | Menu mode | `'horizontal' \\| 'vertical'` | `'vertical'` |
+| `defaultActive` | Default active index | `string` | `''` |
 
 ## Events
 

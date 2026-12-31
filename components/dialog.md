@@ -49,11 +49,16 @@ Modal dialog component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / visible | Visibility state | `boolean` | `false` |
-| title | Dialog title | `string` | - |
-| width | Dialog width | `string` | `'500px'` |
-| maskClose | Click mask to close | `boolean` | `true` |
+| --- | --- | --- | --- |
+| `visible` | Show the dialog | `boolean` | `false` |
+| `title` | Dialog title | `string` | - |
+| `width` | Dialog width | `string \\| number` | - |
+| `fullscreen` | Full screen | `boolean` | `false` |
+| `showMask` | Show the mask | `boolean` | `true` |
+| `maskClose` | Click mask to close | `boolean` | `true` |
+| `appendToBody` | Teleport to body | `boolean` | `false` |
+| `showHeader` | Show the header | `boolean` | `true` |
+| `showCloseIcon` | Show the close icon | `boolean` | `true` |
 
 ## Events
 

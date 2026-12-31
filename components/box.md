@@ -37,10 +37,11 @@ Layout container component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| padding | Inner padding | `string` | `'0'` |
-| margin | Outer margin | `string` | `'0'` |
-| border | Border style | `string` | - |
+| --- | --- | --- | --- |
+| `padding` | Inner padding | `string \\| number` | `0` |
+| `margin` | Outer margin | `string \\| number` | `0` |
+| `border` | Border style | `boolean` | `false` |
+| `radius` | Rounded corners | `boolean` | `false` |
 
 ## API
 

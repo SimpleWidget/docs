@@ -43,14 +43,8 @@ Display navigation path.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| separator | Separator character | `string` | `'/'` |
-
-### BreadcrumbItem Props
-
-| Name | Description | Type | Default |
-|------|-------------|------|---------|
-| to | Link target | `string` | - |
+| --- | --- | --- | --- |
+| `separator` | Separator character | `string` | `'/'` |
 
 ## API
 

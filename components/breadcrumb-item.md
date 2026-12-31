@@ -43,8 +43,8 @@ An entry for [Breadcrumb](/components/breadcrumb).
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| to | Target route; the last item is treated as the current page | `string` | - |
+| --- | --- | --- | --- |
+| `to` | Target route; the last item is treated as the current page | `string` | - |
 
 ## API
 

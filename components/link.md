@@ -34,10 +34,11 @@ Text link component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| href | Link URL | `string` | - |
-| type | Link type | `'default' \| 'primary' \| 'success' \| 'warning' \| 'error'` | `'default'` |
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `type` | Link type | `'primary' \\| 'success' \\| 'warning' \\| 'danger' \\| 'info'` | `'primary'` |
+| `underline` | Underline mode | `'always' \\| 'hover' \\| 'never'` | `'hover'` |
+| `disabled` | Disabled state | `boolean` | `false` |
+| `href` | Link URL | `string` | - |
 
 ## API
 

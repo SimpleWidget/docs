@@ -37,10 +37,16 @@ Tooltip information component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| content | Tooltip content | `string` | - |
-| placement | Tooltip position | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` |
-| trigger | Trigger mode | `'hover' \| 'click' \| 'focus'` | `'hover'` |
+| --- | --- | --- | --- |
+| `content` | Tooltip content | `string \\| number` | - |
+| `position` | Tooltip position | `'top' \\| 'bottom' \\| 'right' \\| 'left'` | `'bottom'` |
+| `disabled` | Disabled state | `boolean` | - |
+| `state` | Trigger mode | `'hover' \\| 'active' \\| 'always'` | `'hover'` |
+| `noArrow` | Hide the arrow | `boolean` | - |
+| `bold` | Bold text | `boolean` | - |
+| `bright` | Bright theme | `boolean` | - |
+| `background` | Background color | `string` | - |
+| `fontColor` | Text color | `string` | - |
 
 ## API
 

@@ -43,11 +43,10 @@ File upload component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| action | Upload URL | `string` | - |
-| method | Request method | `'post' \| 'put'` | `'post'` |
-| multiple | Multiple files | `boolean` | `false` |
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `accept` | Accepted file types | `string` | `'*'` |
+| `multiple` | Multiple files | `boolean` | `false` |
+| `limit` | Maximum number of files | `number` | `3` |
 
 ## Events
 

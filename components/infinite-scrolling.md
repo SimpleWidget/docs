@@ -37,9 +37,8 @@ Infinite scroll component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| distance | Load distance (px) | `number` | `100` |
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `distance` | Load distance (px) | `number` | `100` |
 
 ## Events
 

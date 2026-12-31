@@ -46,8 +46,8 @@ Dropdown menu component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| trigger | Trigger mode | `'hover' \| 'click'` | `'hover'` |
+| --- | --- | --- | --- |
+| `trigger` | Trigger mode | `'hover' \\| 'click'` | `'hover'` |
 
 ## Events
 

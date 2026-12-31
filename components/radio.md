@@ -40,10 +40,11 @@ Radio button component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / value | Selected value | `string \| number` | - |
-| label | Radio label | `string \| number` | - |
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `modelValue` | Selected value | `string \\| number` | - |
+| `label` | Radio label | `string \\| number` | - |
+| `disabled` | Disabled state | `boolean` | `false` |
+| `border` | Border style | `boolean` | - |
 
 ## Events
 

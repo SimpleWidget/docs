@@ -46,10 +46,11 @@ Tree node component (used within STree).
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| label | Node label | `string` | - |
-| children | Child nodes | `object[]` | - |
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `label` | Node label | `string` | - |
+| `nodeKey` | Unique identifier; falls back to the label | `string \\| number` | `undefined` |
+| `children` | Child nodes | `TreeNodeData[]` | `() => []` |
+| `disabled` | Disabled state | `boolean` | `false` |
 
 ## API
 

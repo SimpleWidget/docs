@@ -46,10 +46,15 @@ Confirmation dialog.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| title | Dialog title | `string` | `'Confirm'` |
-| message | Dialog message | `string` | - |
-| type | Dialog type | `'warning' \| 'danger' \| 'info'` | `'warning'` |
+| --- | --- | --- | --- |
+| `show` | Show the dialog | `boolean` | `false` |
+| `title` | Dialog title | `string` | - |
+| `content` | Message content | `string` | - |
+| `confirmText` | Confirm button text | `string` | `'确定'` |
+| `cancelText` | Cancel button text | `string` | `'取消'` |
+| `onConfirm` | Called when the confirm button is clicked | `() => void \\| Promise<void>` | - |
+| `onCancel` | Called when the cancel button is clicked | `() => void \\| Promise<void>` | - |
+| `onClose` | Called when the dialog is closed | `() => void` | - |
 
 ## Events
 

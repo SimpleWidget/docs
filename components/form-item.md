@@ -43,9 +43,9 @@ A label + control pair, used inside [Form](/components/form). Injects the form c
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| label | Label text | `string` | - |
-| prop | Field key in the form model | `string` | - |
+| --- | --- | --- | --- |
+| `label` | Label text | `string` | - |
+| `prop` | Field key in the form model | `string` | - |
 
 ## Inherited
 

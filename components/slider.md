@@ -31,13 +31,13 @@ Slider input component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / value | Current value | `number` | `0` |
-| min | Minimum value | `number` | `0` |
-| max | Maximum value | `number` | `100` |
-| step | Step value | `number` | `1` |
-| disabled | Disabled state | `boolean` | `false` |
-| range | Enable range | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `modelValue` | Current value | `number` | `0` |
+| `min` | Minimum value | `number` | `0` |
+| `max` | Maximum value | `number` | `100` |
+| `step` | Step value | `number` | `1` |
+| `disabled` | Disabled state | `boolean` | `false` |
+| `showInput` | Show the number input | `boolean` | `false` |
 
 ## Events
 

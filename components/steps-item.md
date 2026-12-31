@@ -43,10 +43,10 @@ A step for [Steps](/components/steps). Must be used as a direct child of `SSteps
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| title | Step title | `string` (required) | - |
-| description | Step description | `string` | - |
-| status | Explicit status; overrides the status derived from the parent's `current` | `'wait' \| 'active' \| 'finish' \| 'error'` | `'wait'` |
+| --- | --- | --- | --- |
+| `title` | Step title | `string` | - |
+| `description` | Step description | `string` | `''` |
+| `status` | Explicit status; overrides the status derived from the parent's `current` | `'wait' \\| 'active' \\| 'finish' \\| 'error'` | `undefined` |
 
 ## API
 
