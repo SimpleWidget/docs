@@ -11,7 +11,7 @@
     "api:check": "node scripts/generate-api.mjs --check",
     "consistency:check": "node scripts/check-consistency.mjs",
     "examples:check": "node scripts/check-examples.mjs --check",
-    "smoke:package": "node scripts/smoke-test-package.mjs"
+    "smoke:package": "node scripts/smoke-test-package.mjs all"
   },
   "devDependencies": {
     "vitepress": "^1.0.0-rc.31",

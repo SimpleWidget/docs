@@ -17,9 +17,40 @@
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, resolve, join } from 'node:path';
+import { basename, dirname, resolve, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const pkgDir = resolve(process.argv[2] || '.');
+const target = process.argv[2] || '.';
+
+/**
+ * `all` smoke tests the three framework packages in turn.
+ */
+if (target === 'all') {
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+  const packages = [
+    ['SimpleWidget_for_vue3', 'vue3'],
+    ['SimpleWidget_for_vue2', 'vue2'],
+    ['SimpleWidget_for_React', 'react'],
+  ];
+  let failed = false;
+  for (const [name, framework] of packages) {
+    const dir = resolve(root, name);
+    if (!existsSync(dir)) {
+      console.log(`Skipping ${name} — not found at ${dir}\n`);
+      continue;
+    }
+    try {
+      execFileSync(process.execPath, [fileURLToPath(import.meta.url), dir, framework], {
+        stdio: 'inherit',
+      });
+    } catch {
+      failed = true;
+    }
+  }
+  process.exit(failed ? 1 : 0);
+}
+
+const pkgDir = resolve(target);
 const framework = process.argv[3] || (basename(pkgDir).toLowerCase().includes('react') ? 'react' : 'vue3');
 
 const pkg = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf8'));
@@ -126,14 +157,30 @@ try {
   }
 
   // 5. the type declarations must be there
-  const types = pkg.exports?.['.']?.types;
-  if (types) {
-    const typesPath = join(installed, types);
-    if (!existsSync(typesPath)) {
+  //
+  // The types can sit at the top of the exports map, or inside the
+  // `import` and `require` conditions — the second form is what a package
+  // with a separate CommonJS build uses.
+  const entry = pkg.exports?.['.'];
+  const typePaths = [];
+  if (entry?.types) typePaths.push(entry.types);
+  for (const condition of ['import', 'require']) {
+    const value = entry?.[condition];
+    if (typeof value === 'string') continue;
+    if (value?.types) typePaths.push(value.types);
+  }
+  if (pkg.types && !typePaths.includes(pkg.types)) typePaths.push(pkg.types);
+
+  if (!typePaths.length) {
+    failed = true;
+    console.error('  FAIL      the package does not declare its type declarations');
+  } else {
+    const missing = typePaths.filter((p) => !existsSync(join(installed, p)));
+    if (missing.length) {
       failed = true;
-      console.error(`  FAIL      the types entry point is missing: ${types}`);
+      console.error(`  FAIL      the type entry point is missing: ${missing.join(', ')}`);
     } else {
-      console.log('  ok        type declarations are present');
+      console.log(`  ok        type declarations are present (${typePaths.join(', ')})`);
     }
   }
 } finally {
