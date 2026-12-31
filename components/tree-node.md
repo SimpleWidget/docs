@@ -73,9 +73,15 @@ Tree node component (used within STree).
 | Name | Type | Default | Required |
 | --- | --- | --- | --- |
 | `label` | `String` | `''` |  |
-| `children` | `Array` | `() => []` |  |
+| `children` | `Array as PropType<TreeNodeData[]>` | `() => []` |  |
 | `disabled` | `Boolean` | `false` |  |
 | `nodeKey` | `[String, Number]` | `undefined` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `toggle` | `this.nodeIdentifier, expanded` |
 
 ### React
 

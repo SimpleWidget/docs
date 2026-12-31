@@ -123,6 +123,12 @@ Buttons are used to trigger actions.
 | `loading` | `boolean` | - |  |
 | `disabled` | `boolean` | - |  |
 
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `click` | `event: MouseEvent` |
+
 ### Vue 2
 
 **Props**

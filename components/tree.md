@@ -95,14 +95,19 @@ Tree structure component.
 | `data` | `Array as PropType<TreeNodeData[]>` | `() => []` |  |
 | `showCheckbox` | `Boolean` | `false` |  |
 | `defaultExpandAll` | `Boolean` | `false` |  |
-| `checkedKeys` | `Array as PropType<string[]>` | `() => []` |  |
-| `onCheck` | `Function as PropType<(keys: string[]) => void>` | `undefined` |  |
+| `checkedKeys` | `Array as PropType<string[]>` | `undefined` |  |
+| `defaultCheckedKeys` | `Array as PropType<string[]>` | `() => []` |  |
+| `expandedKeys` | `Array as PropType<string[]>` | `undefined` |  |
+| `defaultExpandedKeys` | `Array as PropType<string[]>` | `() => []` |  |
 
 **Events**
 
 | Name | Payload |
 | --- | --- |
-| `check` | `keys` |
+| `update:expandedKeys` | `[...this.expandedKeyList]` |
+| `toggle` | `key, !expanded` |
+| `update:checkedKeys` | `[...this.checkedKeyList]` |
+| `check` | `node, checked` |
 | `select` | `node` |
 
 ### React
