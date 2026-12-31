@@ -39,6 +39,11 @@ jobs:
       - name: Check the cross-framework API consistency
         run: npm run consistency:check
 
+      # The examples are what a reader copies, so an attribute that the
+      # component does not have is worse than a wrong sentence.
+      - name: Check the examples against the source
+        run: npm run examples:check
+
       # ignoreDeadLinks is off, so a broken internal link fails the build.
       - name: Build
         run: npm run build
