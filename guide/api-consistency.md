@@ -63,7 +63,21 @@
 - Vue 2 **补上 `toggle` 事件**、`update:checkedKeys` / `update:expandedKeys` 事件、`expandedKeys` / `defaultExpandedKeys` props。
 - React **补上 `checkedKeys` / `expandedKeys` 受控 props** 与 `onToggle` / `onCheckedKeysChange` / `onExpandedKeysChange` 回调。
 
-### 2.3 Pagination（分页）
+### 2.3 Select（下拉选择）
+
+| 事件 | Vue 3 | Vue 2 | React | 载荷 |
+|---|---|---|---|---|
+| 值变化 | `update:modelValue` + `change` | 同左 | `onChange` | `(value: string \| number)` |
+| 获得焦点 | `focus` | `focus` | `onFocus` | — |
+| 失去焦点 | `blur` | `blur` | `onBlur` | — |
+| 清空 | `clear` | `clear` | `onClear` | — |
+| 下拉显隐 | `visibleChange` | `visibleChange` | `onVisibleChange` | `(visible: boolean)` |
+
+**规则**
+
+- React **补上 `onFocus` / `onBlur`**。Vue 3 在下拉展开时触发 `focus`，在关闭或点击外部时触发 `blur`；过滤输入框自身的 focus / blur 同样要触发。React 侧此前完全没有这两个回调。
+
+### 2.4 Pagination（分页）
 
 | 事件 | Vue 3 | Vue 2 | React | 载荷 |
 |---|---|---|---|---|
@@ -76,7 +90,7 @@
 - React 的 `onPageSizeChange` **改名为 `onSizeChange`**。
 - `update:pageSize` / `update:current` 三端保持同名（属平台固有差异，不改）。
 
-### 2.4 Button（按钮）
+### 2.5 Button（按钮）
 
 **规则**
 
@@ -84,7 +98,7 @@
 - Vue 3 目前**没有显式 emit `click`**（依赖原生 fallthrough）。行为上可用，但 API 面不一致 —— **补上显式 `click` emit**，并保证载荷是原始事件对象。
 - `size` 的类型统一为 `'large' | 'middle' | 'small' | 'mini'`。React 现有的 `'medium'` **移除**。
 
-### 2.5 ConfirmBox（确认框）
+### 2.6 ConfirmBox（确认框）
 
 **规则**
 
@@ -131,6 +145,7 @@
 | `src/components/base/tree/tree.tsx` | `onCheck` 载荷 → `(node, checked)`；新增 `onToggle` / `onCheckedKeysChange` / `onExpandedKeysChange`；新增 `checkedKeys` / `expandedKeys` 受控 props |
 | `src/components/base/tree/tree-context.ts` | context 类型同步 |
 | `src/components/base/pagination/pagination.tsx` | `onPageSizeChange` → `onSizeChange` |
+| `src/components/base/select/select.tsx` + `select-context.ts` | 新增 `onFocus` / `onBlur` 回调 |
 | `src/components/base/button/button.tsx` | `size` 类型移除 `'medium'` |
 | `src/components/base/confirm-box/confirm-box.tsx` | 无需改动（已符合） |
 | `src/components/base/*/README.md` | 同步事件名 |
@@ -161,5 +176,18 @@
 | React `onChange` / `onExceed` 载荷变化 | 是 | `FileList` → `File[]` |
 | React `onCheck` 载荷变化 | 是 | `(keys, node)` → `(node, checked)` |
 | React `size` 移除 `'medium'` | 是 | `'medium'` → `'middle'` |
+| React 新增 `onFocus` / `onBlur` | 否 | 新增能力，无迁移 |
 
 Vue 3 仅新增 `click` emit（`@click` 本就可用，**非破坏性**）。
+
+---
+
+## 六、自动化检查
+
+```bash
+npm run consistency:check
+```
+
+`docs/scripts/check-consistency.mjs` 读三端源码比对每个组件暴露的 API，把平台固有差异（v-model / portal / value+onChange）作为别名排除，只报真实分歧。同时检查两个已退役的值：React 的 `'medium'` 尺寸、Vue 2 的 `confirm` / `cancel` emit。
+
+该检查已接入 `docs` 仓库的 CI —— 三端 API 一旦分叉，CI 会失败。
