@@ -466,11 +466,11 @@
 |------|------|
 | 0 规范与基线固化 | 🟢 已完成 —— token 单一真源 + 生成/校验管线、PR 工具、文档站骨架（58 组件全可达 + 7 个指南）、CI |
 | 1 三端核心修复 | 🟢 已完成 —— 三端各自开 PR，全部经独立验证（类型检查 / 测试 / lint / 构建 / publish dry-run / 消费者冒烟） |
-| 2 一致性验收与 token 接入 | 🔄 进行中 —— token 已三端接入且校验器 0 warning；跨端事件比对发现 6 处分歧，待统一 |
-| 3 文档站建设 | 🟡 骨架 + API 表生成器 + 冒烟测试脚本已就位；状态矩阵与迁移指南已写，待最终校对 |
-| 4 根目录与仓库治理 | 🟡 根 README 已落到 docs 仓库；旧 TODO.md 已删除（被本 roadmap 取代） |
-| 5 发布与发版 | ⏸ 待办（三包 `publish --dry-run` 均已通过，冒烟测试均已通过） |
-| 6 Flutter 补齐 | ⏸ 下一轮（Button 的两个真实 bug 与 token 接入已先行修好） |
+| 2 一致性验收与 token 接入 | 🔄 进行中 —— 规范已写、三端 PR 已开；一致性检查脚本已接入 CI |
+| 3 文档站建设 | 🟢 已完成 —— API 表生成器、冒烟测试脚本、一致性检查脚本、58 组件页 + 8 个指南页、CI + Pages 部署 |
+| 4 根目录与仓库治理 | 🟢 已完成 —— 六个仓库的描述/主页/topics 已补齐；Flutter 包补入口文件、LICENSE、pubspec 元数据；workflow 三包统一 |
+| 5 发布与发版 | 🟡 三包 `publish --dry-run` 与消费者冒烟均通过，publish workflow 已统一；**实际发布待 npm token** |
+| 6 Flutter 补齐 | 🔄 进行中 —— Button 已完成并有测试；包已可 import；其余 57 个组件下一轮 |
 | 7 上游缺口组件 | ⏸ 再下一轮 |
 
 ### 已开出的 PR
@@ -483,6 +483,16 @@
 | `SimpleWidget_for_vue2` | [#1](https://github.com/SimpleWidget/SimpleWidget_for_vue2/pull/1) | Vue 2 特有缺陷修复（teleport / provide 快照 / v-model）、打包成库、测试、CI |
 | `SimpleWidget_for_React` | [#1](https://github.com/SimpleWidget/SimpleWidget_for_React/pull/1) | 构建修复、行为对齐、打包成库、测试、CI |
 | `SimpleWidget_for_Flutter` | [#1](https://github.com/SimpleWidget/SimpleWidget_for_Flutter/pull/1) | Button 文字样式修复 + token 接入 |
+
+### 阶段 2 的 PR
+
+| 仓库 | PR | 内容 |
+|---|---|---|
+| `SimpleWidget_for_vue3` | [#2](https://github.com/SimpleWidget/SimpleWidget_for_vue3/pull/2) | button 显式 emit click + workflow 统一 |
+| `SimpleWidget_for_vue2` | [#2](https://github.com/SimpleWidget/SimpleWidget_for_vue2/pull/2) | 事件名与载荷对齐规范 |
+| `SimpleWidget_for_React` | [#2](https://github.com/SimpleWidget/SimpleWidget_for_React/pull/2) | 事件名与载荷对齐规范 |
+| `SimpleWidget_for_Flutter` | [#2](https://github.com/SimpleWidget/SimpleWidget_for_Flutter/pull/2) | 公开入口文件、pubspec 元数据、LICENSE、真实测试、CI |
+| `docs` | [#1](https://github.com/SimpleWidget/docs/pull/1) | API 一致性规范 + 一致性检查脚本 |
 
 ### 阶段 1 的验证结果
 
@@ -498,7 +508,7 @@
 | 消费者冒烟 | 58 组件全导出、字体可解析、类型齐全 | 同左 | 同左 |
 | token 校验器 | 0 warning | 0 warning | 0 warning |
 
-### 阶段 2 待办：跨端事件分歧
+### 阶段 2：跨端 API 分歧与统一
 
 比对脚本逐组件扫描三端的事件名，发现 6 处真实分歧（框架惯用法差异除外）：
 
@@ -511,3 +521,13 @@
 | `confirm-box` | Vue2 多 emit `confirm`/`cancel`，Vue3/React 只有 props |
 
 另有 `slider` / `tabs` / `select` / `dialog` 在 React 侧用 `value` + `onChange` 表达 Vue 的 `update:*` —— 属框架惯用法，已写入迁移指南，不算分歧。
+
+统一方案写在 [API Consistency](/guide/api-consistency)，并**做成了自动化检查**：
+
+```bash
+npm run consistency:check
+```
+
+`docs/scripts/check-consistency.mjs` 读三端源码比对每个组件暴露的 API，把平台固有差异作为别名排除，只报真实分歧；同时检查两个已退役的值（React 的 `'medium'` 尺寸、Vue 2 的 `confirm` / `cancel` emit）。该检查已接入 `docs` 仓库的 CI —— 三端 API 一旦分叉，CI 会失败。
+
+除上述 6 处外，脚本还额外发现一处规范里原本没写的缺口：**React 的 `SSelect` 完全没有 `onFocus` / `onBlur`**，而 Vue 3 有。已补入规范并要求实现。
