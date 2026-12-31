@@ -466,8 +466,8 @@
 |------|------|
 | 0 规范与基线固化 | 🟢 已完成 —— token 单一真源 + 生成/校验管线、PR 工具、文档站骨架（58 组件全可达 + 7 个指南）、CI |
 | 1 三端核心修复 | 🟢 已完成 —— 三端各自开 PR，全部经独立验证（类型检查 / 测试 / lint / 构建 / publish dry-run / 消费者冒烟） |
-| 2 一致性验收与 token 接入 | 🔄 进行中 —— 规范已写、三端 PR 已开；一致性检查脚本已接入 CI |
-| 3 文档站建设 | 🟢 已完成 —— API 表生成器、冒烟测试脚本、一致性检查脚本、58 组件页 + 8 个指南页、CI + Pages 部署 |
+| 2 一致性验收与 token 接入 | 🔄 进行中 —— 三端 PR 已开；一致性检查 **13 个组件全部通过**；另发现并修复 React 受控 prop 失效、select 不可聚焦 |
+| 3 文档站建设 | 🟢 已完成 —— API 表生成器、冒烟测试脚本、一致性检查脚本、**示例校验脚本**、58 组件页 + 8 个指南页、CI + Pages 部署 |
 | 4 根目录与仓库治理 | 🟢 已完成 —— 六个仓库的描述/主页/topics 已补齐；Flutter 包补入口文件、LICENSE、pubspec 元数据；workflow 三包统一 |
 | 5 发布与发版 | 🟡 三包 `publish --dry-run` 与消费者冒烟均通过，publish workflow 已统一；**实际发布待 npm token** |
 | 6 Flutter 补齐 | 🔄 进行中 —— Button 已完成并有测试；包已可 import；其余 57 个组件下一轮 |
@@ -493,6 +493,18 @@
 | `SimpleWidget_for_React` | [#2](https://github.com/SimpleWidget/SimpleWidget_for_React/pull/2) | 事件名与载荷对齐规范 |
 | `SimpleWidget_for_Flutter` | [#2](https://github.com/SimpleWidget/SimpleWidget_for_Flutter/pull/2) | 公开入口文件、pubspec 元数据、LICENSE、真实测试、CI |
 | `docs` | [#1](https://github.com/SimpleWidget/docs/pull/1) | API 一致性规范 + 一致性检查脚本 |
+
+### 补开的 PR（合并时机遗漏）
+
+首批 PR 合并时，分支的 tip 比合并那一刻的提交旧 —— 后续推的提交没有进入默认分支。逐仓库核对后补开：
+
+| 仓库 | PR | 补回的内容 |
+|---|---|---|
+| `design-tokens` | [#2](https://github.com/SimpleWidget/design-tokens/pull/2) | CI 门禁（该仓库此前**完全没有 CI**）+ 校验器输出改进 |
+| `docs` | [#2](https://github.com/SimpleWidget/docs/pull/2) | API 生成器、一致性检查、冒烟测试、API 规范、迁移指南、README、站点部署 —— 共 13 个提交 |
+| `SimpleWidget_for_vue3` | [#3](https://github.com/SimpleWidget/SimpleWidget_for_vue3/pull/3) | workflow 注释英文化 |
+
+`docs` 仓库的默认分支是 `master`，其余五个是 `main` —— 写脚本时按 `main` 假定会静默失败，加上合并时机，最终漏网。已记入项目记忆。
 
 ### 阶段 1 的验证结果
 
@@ -531,3 +543,47 @@ npm run consistency:check
 `docs/scripts/check-consistency.mjs` 读三端源码比对每个组件暴露的 API，把平台固有差异作为别名排除，只报真实分歧；同时检查两个已退役的值（React 的 `'medium'` 尺寸、Vue 2 的 `confirm` / `cancel` emit）。该检查已接入 `docs` 仓库的 CI —— 三端 API 一旦分叉，CI 会失败。
 
 除上述 6 处外，脚本还额外发现一处规范里原本没写的缺口：**React 的 `SSelect` 完全没有 `onFocus` / `onBlur`**，而 Vue 3 有。已补入规范并要求实现。
+
+### 阶段 2 的验证结果
+
+| | Vue 3 | Vue 2 | React |
+|---|---|---|---|
+| 类型检查 | 0 错误 | 0 错误 | 0 错误 |
+| 测试 | 191 / 13 文件 | 123 / 13 文件 | 201 / 27 文件 |
+| lint | 干净 | 干净 | 干净 |
+| 构建产物 | ESM+UMD+CSS+字体+类型 | ESM+UMD+CJS+CSS+字体+类型 | ESM+CJS+CSS+字体+类型 |
+| 消费者冒烟 | 58 组件全导出、字体可解析、类型齐全 | 同左 | 同左 |
+
+一致性检查：**13 个组件全部三端一致，0 分歧**。
+
+### 阶段 2 中发现并修复的额外缺陷
+
+对齐 API 的过程中暴露出几处规范里没有的缺陷，都已修掉：
+
+| 缺陷 | 影响 |
+|---|---|
+| **React `STree` 的受控 prop 失效** —— `expandedKeys` / `checkedKeys` 只在 prop 自身变化时同步，用户点击后内部状态与 prop 就此脱钩 | 受控用法实际上不可控 |
+| **React `SSelect` 不可聚焦** —— 包装层没有 `tabindex`（Vue 3 与 Vue 2 都有） | 键盘无法操作，`onFocus` / `onBlur` 永远不会触发 |
+| **Vue 2 `SButton` 接受尺寸 `'medium'`** —— 主题只有 `middle`，`'medium'` 生成的类没有对应规则 | 静默按默认尺寸渲染 |
+| **React `SButton` 的 `size` 类型含 `'medium'`** | 同上 |
+
+前两项与第三项是这次对齐工作时新写的测试发现的 —— 规范里只写了「`size` 统一为 `middle`」，没有涉及受控 prop 与可聚焦性。
+
+### 文档站：示例与源码的一致性
+
+`docs/scripts/check-examples.mjs` 读取每个组件页的代码示例，把每一个属性、事件与 `v-model` 跟它所在组件的源码比对。它知道每个代码块属于哪个框架（页面用 `::: details Vue3` 标记），也理解各框架的 `v-model` 语义：Vue 3 绑 `modelValue` / `update:modelValue`，Vue 2 绑 `model` 选项声明的 prop 与事件。
+
+首次运行报出 **18 处**：
+
+- `SEmpty` 的 `description` —— 真实的 prop 是 `content`
+- `SSwitch` 的 `activeText` / `inactiveText` —— 真实的是 `activeColor` / `inactiveColor`
+- `SSkeleton` 的 `animated` —— 真实的是 `active`
+- `SWatermark` 的 `content` —— 真实的是 `text`
+- `SUpload` 的 `action` / `onSuccess` / `onError` —— **三个都不存在**，组件本身不做网络上传
+- `SConfirmBox` 的 `@confirm` / `@cancel` —— 回调是 prop，不是事件
+- `SCalendar` / `SDialog` / `SImagePreview` / `SPagination` 的 `v-model` —— 这些组件根本没有 `modelValue`，绑定**完全失效**
+- `SCheckboxGroup` / `SRadioGroup` 的 `options` —— 真实的是子组件
+
+读者照抄这些示例会得到静默失效的代码。全部已修，示例检查已接入 CI。
+
+同时修掉了 API 表生成器的一个缺陷：它同步手写 Props 表时从磁盘读原文，把刚生成好的 API 块覆盖掉了 —— 所以生成器一直在报「已是最新」，而 React 侧的 API 块其实停留在旧版本。

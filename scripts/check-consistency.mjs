@@ -218,8 +218,11 @@ for (const [component, spec] of Object.entries(SPEC)) {
 const FORBIDDEN = [
   {
     what: "the button's size",
-    advice: "React 的 size 类型不应包含 'medium'，应统一为 'middle'",
-    rules: [{ key: 'react', component: 'button', patterns: [/'medium'/] }],
+    advice: "size 不应包含 'medium' —— 样式表与 token 用的都是 'middle'",
+    rules: [
+      { key: 'react', component: 'button', patterns: [/'medium'/] },
+      { key: 'vue2', component: 'button', patterns: [/'medium'/] },
+    ],
   },
   {
     what: 'the confirm box callbacks',
