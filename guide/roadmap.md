@@ -465,11 +465,11 @@
 | 阶段 | 状态 |
 |------|------|
 | 0 规范与基线固化 | 🟢 已完成 —— token 单一真源 + 生成/校验管线、PR 工具、文档站骨架（58 组件全可达 + 7 个指南）、CI |
-| 1 三端核心修复 | 🔄 进行中 —— React 已完成并验证；Vue 3 已完成待收尾；Vue 2 进行中 |
-| 2 一致性验收与 token 接入 | ⏸ 待阶段 1 完成 |
-| 3 文档站建设 | 🟡 骨架 + API 表生成器已就位；状态矩阵与迁移指南已写，待最终校对 |
+| 1 三端核心修复 | 🟢 已完成 —— 三端各自开 PR，全部经独立验证（类型检查 / 测试 / lint / 构建 / publish dry-run / 消费者冒烟） |
+| 2 一致性验收与 token 接入 | 🔄 进行中 —— token 已三端接入且校验器 0 warning；跨端事件比对发现 6 处分歧，待统一 |
+| 3 文档站建设 | 🟡 骨架 + API 表生成器 + 冒烟测试脚本已就位；状态矩阵与迁移指南已写，待最终校对 |
 | 4 根目录与仓库治理 | 🟡 根 README 已落到 docs 仓库；旧 TODO.md 已删除（被本 roadmap 取代） |
-| 5 发布与发版 | ⏸ 待办（三包 `publish --dry-run` 已通过 React 一包） |
+| 5 发布与发版 | ⏸ 待办（三包 `publish --dry-run` 均已通过，冒烟测试均已通过） |
 | 6 Flutter 补齐 | ⏸ 下一轮（Button 的两个真实 bug 与 token 接入已先行修好） |
 | 7 上游缺口组件 | ⏸ 再下一轮 |
 
@@ -478,8 +478,36 @@
 | 仓库 | PR | 内容 |
 |---|---|---|
 | `design-tokens` | [#1](https://github.com/SimpleWidget/design-tokens/pull/1) | 生成管线 + 两处 token 值修正 |
-| `docs` | [#1](https://github.com/SimpleWidget/docs/pull/1) | 侧边栏全覆盖、指南补齐、CI、API 表生成器、roadmap |
+| `docs` | [#1](https://github.com/SimpleWidget/docs/pull/1) | 侧边栏全覆盖、指南补齐、CI、API 表生成器、冒烟测试、roadmap |
+| `SimpleWidget_for_vue3` | [#1](https://github.com/SimpleWidget/SimpleWidget_for_vue3/pull/1) | 死属性修复、共享行为补齐、打包成库、测试、CI |
+| `SimpleWidget_for_vue2` | [#1](https://github.com/SimpleWidget/SimpleWidget_for_vue2/pull/1) | Vue 2 特有缺陷修复（teleport / provide 快照 / v-model）、打包成库、测试、CI |
 | `SimpleWidget_for_React` | [#1](https://github.com/SimpleWidget/SimpleWidget_for_React/pull/1) | 构建修复、行为对齐、打包成库、测试、CI |
 | `SimpleWidget_for_Flutter` | [#1](https://github.com/SimpleWidget/SimpleWidget_for_Flutter/pull/1) | Button 文字样式修复 + token 接入 |
-| `SimpleWidget_for_vue3` | 待开 | |
-| `SimpleWidget_for_vue2` | 待开 | |
+
+### 阶段 1 的验证结果
+
+每个包都独立跑过完整检查，未采信 agent 的自述。
+
+| | Vue 3 | Vue 2 | React |
+|---|---|---|---|
+| 类型检查 | 0 错误 | 0 错误 | 0 错误（此前 80 错误） |
+| 测试 | 191 / 13 文件 | 106 / 13 文件 | 191 / 27 文件 |
+| lint | 干净 | 干净 | 干净 |
+| 构建产物 | ESM+UMD+CSS+字体+类型 | ESM+UMD+CJS+CSS+字体+类型 | ESM+CJS+CSS+字体+类型 |
+| publish dry-run | 283.1 kB / 187 文件 | 222.8 kB / 301 文件 | 197.5 kB / 136 文件 |
+| 消费者冒烟 | 58 组件全导出、字体可解析、类型齐全 | 同左 | 同左 |
+| token 校验器 | 0 warning | 0 warning | 0 warning |
+
+### 阶段 2 待办：跨端事件分歧
+
+比对脚本逐组件扫描三端的事件名，发现 6 处真实分歧（框架惯用法差异除外）：
+
+| 组件 | 分歧 |
+|---|---|
+| `upload` | 超限事件：Vue2 叫 `limit`，Vue3/React 叫 `exceed`；React 缺 `onRemove`；Vue3 多一个 `limit` 事件 |
+| `tree` | Vue2/React 缺 `toggle` 与 `update:checkedKeys` / `update:expandedKeys` |
+| `pagination` | 页容量事件：Vue3 叫 `sizeChange`，Vue2/React 叫 `pageSizeChange` |
+| `button` | Vue2 显式 emit `click`，Vue3 靠原生 fallthrough（可用但 API 面不一致） |
+| `confirm-box` | Vue2 多 emit `confirm`/`cancel`，Vue3/React 只有 props |
+
+另有 `slider` / `tabs` / `select` / `dialog` 在 React 侧用 `value` + `onChange` 表达 Vue 的 `update:*` —— 属框架惯用法，已写入迁移指南，不算分歧。
