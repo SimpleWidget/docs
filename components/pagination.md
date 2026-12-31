@@ -9,7 +9,7 @@ Page navigation component.
 ```vue
 <SPagination
   :total="100"
-  v-model="currentPage"
+  v-model:current="currentPage"
   @change="handleChange"
 />
 ```
@@ -21,7 +21,7 @@ Page navigation component.
 ```vue
 <SPagination
   :total="100"
-  v-model="currentPage"
+  v-model:current="currentPage"
   @change="handleChange"
 />
 ```
@@ -33,7 +33,7 @@ Page navigation component.
 ```tsx
 <SPagination
   total={100}
-  currentPage={currentPage}
+  current={currentPage}
   onChange={handleChange}
 />
 ```
@@ -101,7 +101,7 @@ Page navigation component.
 | `update:current` | `page` |
 | `change` | `page` |
 | `update:pageSize` | `size` |
-| `pageSizeChange` | `size` |
+| `sizeChange` | `size` |
 
 ### React
 
@@ -115,13 +115,13 @@ Page navigation component.
 | `pageSelect` | `number[]` | - |  |
 | `showJumpSearch` | `boolean` | `false` |  |
 | `onChange` | `(page: number) => void` | - |  |
-| `onPageSizeChange` | `(pageSize: number) => void` | - |  |
+| `onSizeChange` | `(pageSize: number) => void` | - |  |
 
 **Events**
 
 | Name | Payload |
 | --- | --- |
 | `onChange` | `(page: number) => void` |
-| `onPageSizeChange` | `(pageSize: number) => void` |
+| `onSizeChange` | `(pageSize: number) => void` |
 
 <!-- api:end -->

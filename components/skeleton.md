@@ -7,7 +7,7 @@ Loading skeleton component.
 ::: details Vue3
 
 ```vue
-<SSkeleton :rows="5" animated />
+<SSkeleton :rows="5" active />
 ```
 
 :::
@@ -15,7 +15,7 @@ Loading skeleton component.
 ::: details Vue2
 
 ```vue
-<SSkeleton :rows="5" animated />
+<SSkeleton :rows="5" active />
 ```
 
 :::
@@ -23,7 +23,7 @@ Loading skeleton component.
 ::: details React
 
 ```tsx
-<SSkeleton rows={5} animated />
+<SSkeleton rows={5} active />
 ```
 
 :::

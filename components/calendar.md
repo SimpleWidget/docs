@@ -7,7 +7,7 @@ Display calendar for date selection.
 ::: details Vue3
 
 ```vue
-<SCalendar v-model="date" />
+<SCalendar :value="date" @change="handleChange" />
 ```
 
 :::
@@ -15,7 +15,7 @@ Display calendar for date selection.
 ::: details Vue2
 
 ```vue
-<SCalendar v-model="date" />
+<SCalendar :value="date" @change="handleChange" />
 ```
 
 :::

@@ -7,7 +7,7 @@ Modal dialog component.
 ::: details Vue3
 
 ```vue
-<SDialog v-model="visible" title="Dialog Title">
+<SDialog v-model:visible="visible" title="Dialog Title">
   <div>Dialog content</div>
   <template #footer>
     <SButton @click="visible = false">Cancel</SButton>
@@ -21,7 +21,7 @@ Modal dialog component.
 ::: details Vue2
 
 ```vue
-<SDialog v-model="visible" title="Dialog Title">
+<SDialog v-model:visible="visible" title="Dialog Title">
   <div>Dialog content</div>
   <template slot="footer">
     <SButton @click="visible = false">Cancel</SButton>

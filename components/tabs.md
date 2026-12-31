@@ -29,7 +29,7 @@ Tab navigation component.
 ::: details React
 
 ```tsx
-<STabs activeTab={activeTab} onChange={setActiveTab}>
+<STabs value={activeTab} onChange={setActiveTab}>
   <STabsItem label="Tab 1" name="tab1">Content 1</STabsItem>
   <STabsItem label="Tab 2" name="tab2">Content 2</STabsItem>
 </STabs>

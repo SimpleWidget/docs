@@ -7,7 +7,7 @@ Infinite scroll component.
 ::: details Vue3
 
 ```vue
-<SInfiniteScrolling @load="loadMore">
+<SInfiniteScrolling @loadMore="loadMore">
   <div v-for="item in list">{{ item }}</div>
 </SInfiniteScrolling>
 ```
@@ -17,7 +17,7 @@ Infinite scroll component.
 ::: details Vue2
 
 ```vue
-<SInfiniteScrolling @load="loadMore">
+<SInfiniteScrolling @loadMore="loadMore">
   <div v-for="item in list">{{ item }}</div>
 </SInfiniteScrolling>
 ```
@@ -27,7 +27,7 @@ Infinite scroll component.
 ::: details React
 
 ```tsx
-<SInfiniteScrolling onLoad={loadMore}>
+<SInfiniteScrolling onLoadMore={loadMore}>
   {list.map(item => <div key={item}>{item}</div>)}
 </SInfiniteScrolling>
 ```

@@ -7,7 +7,7 @@ Image preview component.
 ::: details Vue3
 
 ```vue
-<SImagePreview :src="imageSrc" v-model="visible" />
+<SImagePreview :src="imageSrc" />
 ```
 
 :::
@@ -15,7 +15,7 @@ Image preview component.
 ::: details Vue2
 
 ```vue
-<SImagePreview :src="imageSrc" v-model="visible" />
+<SImagePreview :src="imageSrc" />
 ```
 
 :::
@@ -23,7 +23,7 @@ Image preview component.
 ::: details React
 
 ```tsx
-<SImagePreview src={imageSrc} visible={visible} onClose={setVisible} />
+<SImagePreview src={imageSrc} />
 ```
 
 :::

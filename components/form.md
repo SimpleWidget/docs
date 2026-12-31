@@ -7,7 +7,7 @@ Form component with validation.
 ::: details Vue3
 
 ```vue
-<SForm :model="formData" :rules="rules" ref="formRef">
+<SForm :model="formData" ref="formRef">
   <SFormItem label="Name" prop="name">
     <SInput v-model="formData.name" />
   </SFormItem>
@@ -19,7 +19,7 @@ Form component with validation.
 ::: details Vue2
 
 ```vue
-<SForm :model="formData" :rules="rules" ref="formRef">
+<SForm :model="formData" ref="formRef">
   <SFormItem label="Name" prop="name">
     <SInput v-model="formData.name" />
   </SFormItem>
@@ -31,7 +31,7 @@ Form component with validation.
 ::: details React
 
 ```tsx
-<SForm model={formData} rules={rules}>
+<SForm model={formData}>
   <SFormItem label="Name" prop="name">
     <SInput
       value={formData.name}

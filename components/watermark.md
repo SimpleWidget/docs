@@ -7,7 +7,7 @@ Watermark overlay component.
 ::: details Vue3
 
 ```vue
-<SWatermark content="Watermark text" />
+<SWatermark text="Watermark text" />
 ```
 
 :::
@@ -15,7 +15,7 @@ Watermark overlay component.
 ::: details Vue2
 
 ```vue
-<SWatermark content="Watermark text" />
+<SWatermark text="Watermark text" />
 ```
 
 :::
@@ -23,7 +23,7 @@ Watermark overlay component.
 ::: details React
 
 ```tsx
-<SWatermark content="Watermark text" />
+<SWatermark text="Watermark text" />
 ```
 
 :::

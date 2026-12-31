@@ -109,7 +109,7 @@ Tree structure component.
 | Name | Payload |
 | --- | --- |
 | `update:expandedKeys` | `[...this.expandedKeyList]` |
-| `toggle` | `key, !expanded` |
+| `toggle` | `key, !wasExpanded` |
 | `update:checkedKeys` | `[...this.checkedKeyList]` |
 | `check` | `node, checked` |
 | `select` | `node` |
@@ -123,9 +123,15 @@ Tree structure component.
 | `data` | `TreeNodeData[]` | `[]` |  |
 | `showCheckbox` | `boolean` | `false` |  |
 | `defaultExpandAll` | `boolean` | `false` |  |
+| `checkedKeys` | `string[]` | - |  |
 | `defaultCheckedKeys` | `string[]` | `[]` |  |
+| `expandedKeys` | `string[]` | - |  |
+| `defaultExpandedKeys` | `string[]` | `[]` |  |
 | `onSelect` | `(node: TreeNodeData) => void` | - |  |
-| `onCheck` | `(keys: string[], node: TreeNodeData) => void` | - |  |
+| `onCheck` | `(node: TreeNodeData, checked: boolean) => void` | - |  |
+| `onToggle` | `(key: string, expanded: boolean) => void` | - |  |
+| `onCheckedKeysChange` | `(keys: string[]) => void` | - |  |
+| `onExpandedKeysChange` | `(keys: string[]) => void` | - |  |
 | `children` | `React.ReactNode` | - |  |
 
 **Events**
@@ -133,6 +139,9 @@ Tree structure component.
 | Name | Payload |
 | --- | --- |
 | `onSelect` | `(node: TreeNodeData) => void` |
-| `onCheck` | `(keys: string[], node: TreeNodeData) => void` |
+| `onCheck` | `(node: TreeNodeData, checked: boolean) => void` |
+| `onToggle` | `(key: string, expanded: boolean) => void` |
+| `onCheckedKeysChange` | `(keys: string[]) => void` |
+| `onExpandedKeysChange` | `(keys: string[]) => void` |
 
 <!-- api:end -->

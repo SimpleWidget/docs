@@ -7,7 +7,11 @@ Group of radio buttons.
 ::: details Vue3
 
 ```vue
-<SRadioGroup v-model="value" :options="['A', 'B', 'C']" />
+<SRadioGroup v-model="value">
+  <SRadio label="A" />
+  <SRadio label="B" />
+  <SRadio label="C" />
+</SRadioGroup>
 ```
 
 :::
@@ -15,7 +19,11 @@ Group of radio buttons.
 ::: details Vue2
 
 ```vue
-<SRadioGroup v-model="value" :options="['A', 'B', 'C']" />
+<SRadioGroup v-model="value">
+  <SRadio label="A" />
+  <SRadio label="B" />
+  <SRadio label="C" />
+</SRadioGroup>
 ```
 
 :::
@@ -23,7 +31,11 @@ Group of radio buttons.
 ::: details React
 
 ```tsx
-<SRadioGroup value={value} onChange={setValue} options={['A', 'B', 'C']} />
+<SRadioGroup value={value} onChange={setValue}>
+  <SRadio label="A" />
+  <SRadio label="B" />
+  <SRadio label="C" />
+</SRadioGroup>
 ```
 
 :::

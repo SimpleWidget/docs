@@ -7,8 +7,7 @@ Loading state component.
 ::: details Vue3
 
 ```vue
-<SLoading v-model="loading" />
-<div v-loading="loading">Content</div>
+<SLoading :visible="loading" text="Loading…" />
 ```
 
 :::
@@ -16,8 +15,7 @@ Loading state component.
 ::: details Vue2
 
 ```vue
-<SLoading v-model="loading" />
-<div v-loading="loading">Content</div>
+<SLoading :visible="loading" text="Loading…" />
 ```
 
 :::
@@ -25,8 +23,7 @@ Loading state component.
 ::: details React
 
 ```tsx
-<SLoading loading={loading} />
-<div className={loading ? 'loading' : ''}>Content</div>
+<SLoading visible={loading} text="Loading…" />
 ```
 
 :::

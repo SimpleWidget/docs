@@ -7,7 +7,11 @@ Group of checkboxes.
 ::: details Vue3
 
 ```vue
-<SCheckboxGroup v-model="values" :options="['A', 'B', 'C']" />
+<SCheckboxGroup v-model="values">
+  <SCheckbox label="A" />
+  <SCheckbox label="B" />
+  <SCheckbox label="C" />
+</SCheckboxGroup>
 ```
 
 :::
@@ -15,7 +19,11 @@ Group of checkboxes.
 ::: details Vue2
 
 ```vue
-<SCheckboxGroup v-model="values" :options="['A', 'B', 'C']" />
+<SCheckboxGroup v-model="values">
+  <SCheckbox label="A" />
+  <SCheckbox label="B" />
+  <SCheckbox label="C" />
+</SCheckboxGroup>
 ```
 
 :::
@@ -23,7 +31,11 @@ Group of checkboxes.
 ::: details React
 
 ```tsx
-<SCheckboxGroup value={values} onChange={setValues} options={['A', 'B', 'C']} />
+<SCheckboxGroup value={values} onChange={setValues}>
+  <SCheckbox label="A" />
+  <SCheckbox label="B" />
+  <SCheckbox label="C" />
+</SCheckboxGroup>
 ```
 
 :::

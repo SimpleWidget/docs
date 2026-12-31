@@ -10,6 +10,7 @@
     "api:generate": "node scripts/generate-api.mjs",
     "api:check": "node scripts/generate-api.mjs --check",
     "consistency:check": "node scripts/check-consistency.mjs",
+    "examples:check": "node scripts/check-examples.mjs --check",
     "smoke:package": "node scripts/smoke-test-package.mjs"
   },
   "devDependencies": {

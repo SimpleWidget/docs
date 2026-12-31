@@ -386,8 +386,7 @@ function renderComponent(parsed) {
  * prop that has appeared is added with an empty description for someone to
  * fill in.
  */
-function syncPropsTable(page, source) {
-  const body = readFileSync(page, 'utf8');
+function syncPropsTable(body, source) {
   const heading = body.indexOf('## Props');
   if (heading === -1) return null;
 
@@ -482,7 +481,9 @@ for (const name of names) {
 
   // Bring the hand-written props table in line with the source as well.
   if (parsed.vue3 && parsed.vue3.props.length) {
-    const synced = syncPropsTable(page, parsed.vue3.props);
+    // The sync runs on the text with the new API block, so that it does
+    // not throw the block away again.
+    const synced = syncPropsTable(next, parsed.vue3.props);
     if (synced) {
       if (synced.added.length) {
         needsDescription.push(

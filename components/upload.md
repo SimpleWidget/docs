@@ -8,9 +8,11 @@ File upload component.
 
 ```vue
 <SUpload
-  action="/api/upload"
-  @success="handleSuccess"
-  @error="handleError"
+  :limit="3"
+  multiple
+  @change="handleChange"
+  @exceed="handleExceed"
+  @remove="handleRemove"
 />
 ```
 
@@ -20,9 +22,11 @@ File upload component.
 
 ```vue
 <SUpload
-  action="/api/upload"
-  @success="handleSuccess"
-  @error="handleError"
+  :limit="3"
+  multiple
+  @change="handleChange"
+  @exceed="handleExceed"
+  @remove="handleRemove"
 />
 ```
 
@@ -32,13 +36,19 @@ File upload component.
 
 ```tsx
 <SUpload
-  action="/api/upload"
-  onSuccess={handleSuccess}
-  onError={handleError}
+  limit={3}
+  multiple
+  onChange={handleChange}
+  onExceed={handleExceed}
+  onRemove={handleRemove}
 />
 ```
 
 :::
+
+The component only picks the files and shows a preview for each of them.
+Sending them to a server is left to the application, which receives the
+files through the `change` event.
 
 ## Props
 
@@ -52,9 +62,9 @@ File upload component.
 
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
-| success | Upload success | `@success` | `@success` | `onSuccess` |
-| error | Upload error | `@error` | `@error` | `onError` |
-| progress | Upload progress | `@progress` | `@progress` | `onProgress` |
+| change | The accepted files | `@change` | `@change` | `onChange` |
+| exceed | The rejected files and the limit | `@exceed` | `@exceed` | `onExceed` |
+| remove | The url of the removed file and its index | `@remove` | `@remove` | `onRemove` |
 
 ## API
 
@@ -92,9 +102,9 @@ File upload component.
 
 | Name | Payload |
 | --- | --- |
-| `limit` | `this.fileList.length` |
-| `change` | `files` |
-| `remove` | `url` |
+| `exceed` | `all.slice(accepted.length` |
+| `change` | `accepted` |
+| `remove` | `url, index` |
 
 ### React
 
@@ -105,14 +115,16 @@ File upload component.
 | `accept` | `string` | `'*'` |  |
 | `multiple` | `boolean` | `false` |  |
 | `limit` | `number` | `3` |  |
-| `onChange` | `(files: FileList) => void` | - |  |
-| `onExceed` | `(files: FileList, current: number) => void` | - |  |
+| `onChange` | `(files: File[]) => void` | - |  |
+| `onExceed` | `(files: File[], limit: number) => void` | - |  |
+| `onRemove` | `(target: string, index: number) => void` | - |  |
 
 **Events**
 
 | Name | Payload |
 | --- | --- |
-| `onChange` | `(files: FileList) => void` |
-| `onExceed` | `(files: FileList, current: number) => void` |
+| `onChange` | `(files: File[]) => void` |
+| `onExceed` | `(files: File[], limit: number) => void` |
+| `onRemove` | `(target: string, index: number) => void` |
 
 <!-- api:end -->

@@ -7,7 +7,7 @@ Empty state display.
 ::: details Vue3
 
 ```vue
-<SEmpty description="No data" />
+<SEmpty content="No data" />
 ```
 
 :::
@@ -15,7 +15,7 @@ Empty state display.
 ::: details Vue2
 
 ```vue
-<SEmpty description="No data" />
+<SEmpty content="No data" />
 ```
 
 :::
@@ -23,7 +23,7 @@ Empty state display.
 ::: details React
 
 ```tsx
-<SEmpty description="No data" />
+<SEmpty content="No data" />
 ```
 
 :::

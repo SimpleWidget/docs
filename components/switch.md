@@ -33,7 +33,7 @@ Toggle switch component.
 ::: details Vue3
 
 ```vue
-<SSwitch v-model="checked" activeText="ON" inactiveText="OFF" />
+<SSwitch v-model="checked" activeColor="#67c23a" inactiveColor="#dcdfe6" />
 ```
 
 :::
@@ -41,7 +41,7 @@ Toggle switch component.
 ::: details Vue2
 
 ```vue
-<SSwitch v-model="checked" activeText="ON" inactiveText="OFF" />
+<SSwitch v-model="checked" activeColor="#67c23a" inactiveColor="#dcdfe6" />
 ```
 
 :::
@@ -49,7 +49,7 @@ Toggle switch component.
 ::: details React
 
 ```tsx
-<SSwitch checked={checked} onChange={setChecked} activeText="ON" inactiveText="OFF" />
+<SSwitch checked={checked} onChange={setChecked} activeColor="#67c23a" inactiveColor="#dcdfe6" />
 ```
 
 :::

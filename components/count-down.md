@@ -7,7 +7,7 @@ Countdown timer display.
 ::: details Vue3
 
 ```vue
-<SCountDown :time="60000" @end="handleEnd" />
+<SCountDown :time="60000" @finish="handleEnd" />
 ```
 
 :::
@@ -15,7 +15,7 @@ Countdown timer display.
 ::: details Vue2
 
 ```vue
-<SCountDown :time="60000" @end="handleEnd" />
+<SCountDown :time="60000" @finish="handleEnd" />
 ```
 
 :::
@@ -23,7 +23,7 @@ Countdown timer display.
 ::: details React
 
 ```tsx
-<SCountDown time={60000} onEnd={handleEnd} />
+<SCountDown time={60000} onFinish={handleEnd} />
 ```
 
 :::

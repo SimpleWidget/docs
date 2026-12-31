@@ -155,7 +155,7 @@ Buttons are used to trigger actions.
 | Name | Type | Default | Required |
 | --- | --- | --- | --- |
 | `type` | `'primary' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'text' \| 'default'` | `'default'` |  |
-| `size` | `'medium' \| 'large' \| 'small' \| 'mini' \| 'middle'` | `'middle'` |  |
+| `size` | `'large' \| 'middle' \| 'small' \| 'mini'` | `'middle'` |  |
 | `disabled` | `boolean` | `false` |  |
 | `loading` | `boolean` | `false` |  |
 | `nativeType` | `'button' \| 'submit' \| 'reset'` | `'button'` |  |

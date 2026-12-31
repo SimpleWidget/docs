@@ -9,9 +9,9 @@ Confirmation dialog.
 ```vue
 <SConfirmBox
   title="Confirm"
-  message="Are you sure?"
-  @confirm="handleConfirm"
-  @cancel="handleCancel"
+  content="Are you sure?"
+  :on-confirm="handleConfirm"
+  :on-cancel="handleCancel"
 />
 ```
 
@@ -22,9 +22,9 @@ Confirmation dialog.
 ```vue
 <SConfirmBox
   title="Confirm"
-  message="Are you sure?"
-  @confirm="handleConfirm"
-  @cancel="handleCancel"
+  content="Are you sure?"
+  :on-confirm="handleConfirm"
+  :on-cancel="handleCancel"
 />
 ```
 
@@ -35,7 +35,7 @@ Confirmation dialog.
 ```tsx
 <SConfirmBox
   title="Confirm"
-  message="Are you sure?"
+  content="Are you sure?"
   onConfirm={handleConfirm}
   onCancel={handleCancel}
 />
@@ -108,8 +108,6 @@ Confirmation dialog.
 | Name | Payload |
 | --- | --- |
 | `update:show` | `false` |
-| `confirm` | - |
-| `cancel` | - |
 
 ### React
 
