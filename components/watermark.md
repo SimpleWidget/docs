@@ -7,7 +7,7 @@ Watermark overlay component.
 ::: details Vue3
 
 ```vue
-<SWatermark content="Watermark text" />
+<SWatermark text="Watermark text" />
 ```
 
 :::
@@ -15,7 +15,7 @@ Watermark overlay component.
 ::: details Vue2
 
 ```vue
-<SWatermark content="Watermark text" />
+<SWatermark text="Watermark text" />
 ```
 
 :::
@@ -23,7 +23,7 @@ Watermark overlay component.
 ::: details React
 
 ```tsx
-<SWatermark content="Watermark text" />
+<SWatermark text="Watermark text" />
 ```
 
 :::
@@ -31,10 +31,44 @@ Watermark overlay component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| content | Watermark text | `string` | - |
-| width | Watermark width | `number` | `200` |
-| height | Watermark height | `number` | `100` |
-| opacity | Watermark opacity | `number` | `0.2` |
-| color | Watermark color | `string` | `'#000'` |
-| rotate | Rotation angle | `number` | `-45` |
+| --- | --- | --- | --- |
+| `text` | Watermark text | `string` | `'watermark'` |
+| `gap` | Watermark spacing (px) | `number` | `20` |
+| `color` | Watermark color | `string` | `''` |
+| `fontSize` | Watermark font size (px) | `number` | `14` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `text` | `string` | `'watermark'` |  |
+| `gap` | `number` | `20` |  |
+| `color` | `string` | `''` |  |
+| `fontSize` | `number` | `14` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `text` | `String` | `'watermark'` |  |
+| `gap` | `Number` | `20` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `text` | `string` | `'watermark'` |  |
+| `gap` | `number` | `20` |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

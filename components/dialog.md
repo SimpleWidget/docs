@@ -7,7 +7,7 @@ Modal dialog component.
 ::: details Vue3
 
 ```vue
-<SDialog v-model="visible" title="Dialog Title">
+<SDialog v-model:visible="visible" title="Dialog Title">
   <div>Dialog content</div>
   <template #footer>
     <SButton @click="visible = false">Cancel</SButton>
@@ -21,7 +21,7 @@ Modal dialog component.
 ::: details Vue2
 
 ```vue
-<SDialog v-model="visible" title="Dialog Title">
+<SDialog v-model:visible="visible" title="Dialog Title">
   <div>Dialog content</div>
   <template slot="footer">
     <SButton @click="visible = false">Cancel</SButton>
@@ -49,11 +49,16 @@ Modal dialog component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / visible | Visibility state | `boolean` | `false` |
-| title | Dialog title | `string` | - |
-| width | Dialog width | `string` | `'500px'` |
-| maskClose | Click mask to close | `boolean` | `true` |
+| --- | --- | --- | --- |
+| `visible` | Show the dialog | `boolean` | `false` |
+| `title` | Dialog title | `string` | - |
+| `width` | Dialog width | `string \\| number` | - |
+| `fullscreen` | Full screen | `boolean` | `false` |
+| `showMask` | Show the mask | `boolean` | `true` |
+| `maskClose` | Click mask to close | `boolean` | `true` |
+| `appendToBody` | Teleport to body | `boolean` | `false` |
+| `showHeader` | Show the header | `boolean` | `true` |
+| `showCloseIcon` | Show the close icon | `boolean` | `true` |
 
 ## Events
 
@@ -61,3 +66,82 @@ Modal dialog component.
 |------|-------------|------|------|-------|
 | close | Close event | `@close` | `@close` | `onClose` |
 | confirm | Confirm event | `@confirm` | `@confirm` | `onConfirm` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `visible` | `boolean` | `false` | yes |
+| `title` | `string` | - |  |
+| `width` | `string \\| number` | - |  |
+| `fullscreen` | `boolean` | `false` |  |
+| `showMask` | `boolean` | `true` |  |
+| `maskClose` | `boolean` | `true` |  |
+| `appendToBody` | `boolean` | `false` |  |
+| `showHeader` | `boolean` | `true` |  |
+| `showCloseIcon` | `boolean` | `true` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:visible` | `value: boolean` |
+| `close` | - |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `visible` | `Boolean` | `false` |  |
+| `title` | `String` | `''` |  |
+| `width` | `[String, Number]` | `undefined` |  |
+| `fullscreen` | `Boolean` | `false` |  |
+| `showMask` | `Boolean` | `true` |  |
+| `maskClose` | `Boolean` | `true` |  |
+| `appendToBody` | `Boolean` | `false` |  |
+| `showHeader` | `Boolean` | `true` |  |
+| `showCloseIcon` | `Boolean` | `true` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:visible` | `false` |
+| `close` | - |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `visible` | `boolean` | `false` | yes |
+| `title` | `string` | `''` |  |
+| `width` | `string \| number` | - |  |
+| `fullscreen` | `boolean` | `false` |  |
+| `showMask` | `boolean` | `true` |  |
+| `maskClose` | `boolean` | `true` |  |
+| `appendToBody` | `boolean` | `false` |  |
+| `showHeader` | `boolean` | `true` |  |
+| `showCloseIcon` | `boolean` | `true` |  |
+| `headerBefore` | `React.ReactNode` | - |  |
+| `headerAfter` | `React.ReactNode` | - |  |
+| `footer` | `React.ReactNode` | - |  |
+| `children` | `React.ReactNode` | - |  |
+| `onClose` | `() => void` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onClose` | `() => void` |
+
+<!-- api:end -->

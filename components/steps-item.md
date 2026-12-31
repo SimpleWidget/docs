@@ -43,7 +43,45 @@ A step for [Steps](/components/steps). Must be used as a direct child of `SSteps
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| title | Step title | `string` (required) | - |
-| description | Step description | `string` | - |
-| status | Explicit status; overrides the status derived from the parent's `current` | `'wait' \| 'active' \| 'finish' \| 'error'` | `'wait'` |
+| --- | --- | --- | --- |
+| `title` | Step title | `string` | - |
+| `description` | Step description | `string` | `''` |
+| `status` | Explicit status; overrides the status derived from the parent's `current` | `'wait' \\| 'active' \\| 'finish' \\| 'error'` | `undefined` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `title` | `string` | - | yes |
+| `description` | `string` | `''` |  |
+| `status` | `'wait' \\| 'active' \\| 'finish' \\| 'error'` | `undefined` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `title` | `String` | - | yes |
+| `description` | `String` | `''` |  |
+| `status` | `String` | `undefined` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `title` | `string` | - | yes |
+| `description` | `string` | - |  |
+| `status` | `StepsStatus` | - |  |
+| `index` | `number` | `0` |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

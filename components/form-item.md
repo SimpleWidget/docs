@@ -43,9 +43,9 @@ A label + control pair, used inside [Form](/components/form). Injects the form c
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| label | Label text | `string` | - |
-| prop | Field key in the form model | `string` | - |
+| --- | --- | --- | --- |
+| `label` | Label text | `string` | - |
+| `prop` | Field key in the form model | `string` | - |
 
 ## Inherited
 
@@ -53,3 +53,37 @@ A label + control pair, used inside [Form](/components/form). Injects the form c
 |-----------|-------------|------|---------|
 | labelWidth | Label width; `number` is treated as pixels | `string \| number` | `'80px'` |
 | labelPosition | Label alignment | `'left' \| 'top'` | `'left'` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `label` | `string` | - |  |
+| `prop` | `string` | - |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `label` | `String` | `''` |  |
+| `prop` | `String` | `''` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `label` | `string` | `''` |  |
+| `prop` | `string` | - |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

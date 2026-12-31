@@ -31,11 +31,14 @@ Image display component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| src | Image URL | `string` | - |
-| alt | Alt text | `string` | - |
-| fit | Object-fit mode | `'fill' \| 'contain' \| 'cover' \| 'none'` | `'cover'` |
-| lazy | Lazy load | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `src` | Image URL | `string` | - |
+| `alt` | Alt text | `string` | - |
+| `width` | Image width | `string \\| number` | - |
+| `height` | Image height | `string \\| number` | - |
+| `fit` | Object-fit mode | `'cover' \\| 'contain' \\| 'fill' \\| 'none'` | `'cover'` |
+| `round` | Round style | `boolean` | `false` |
+| `block` | Block display | `boolean` | `false` |
 
 ## Events
 
@@ -43,3 +46,52 @@ Image display component.
 |------|-------------|------|------|-------|
 | load | Image loaded | `@load` | `@load` | `onLoad` |
 | error | Load error | `@error` | `@error` | `onError` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `src` | `string` | - |  |
+| `alt` | `string` | - |  |
+| `width` | `string \\| number` | - |  |
+| `height` | `string \\| number` | - |  |
+| `fit` | `'cover' \\| 'contain' \\| 'fill' \\| 'none'` | `'cover'` |  |
+| `round` | `boolean` | `false` |  |
+| `block` | `boolean` | `false` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `src` | `String` | `''` |  |
+| `alt` | `String` | `''` |  |
+| `width` | `[String, Number]` | `undefined` |  |
+| `height` | `[String, Number]` | `undefined` |  |
+| `fit` | `String` | `'cover'` |  |
+| `round` | `Boolean` | `false` |  |
+| `block` | `Boolean` | `false` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `src` | `string` | `''` |  |
+| `alt` | `string` | `''` |  |
+| `width` | `string \| number` | - |  |
+| `height` | `string \| number` | - |  |
+| `fit` | `'cover' \| 'contain' \| 'fill' \| 'none'` | `'cover'` |  |
+| `round` | `boolean` | `false` |  |
+| `block` | `boolean` | `false` |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

@@ -7,7 +7,7 @@ Loading skeleton component.
 ::: details Vue3
 
 ```vue
-<SSkeleton :rows="5" animated />
+<SSkeleton :rows="5" active />
 ```
 
 :::
@@ -15,7 +15,7 @@ Loading skeleton component.
 ::: details Vue2
 
 ```vue
-<SSkeleton :rows="5" animated />
+<SSkeleton :rows="5" active />
 ```
 
 :::
@@ -23,7 +23,7 @@ Loading skeleton component.
 ::: details React
 
 ```tsx
-<SSkeleton rows={5} animated />
+<SSkeleton rows={5} active />
 ```
 
 :::
@@ -31,7 +31,51 @@ Loading skeleton component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| rows | Number of skeleton rows | `number` | `3` |
-| animated | Show animation | `boolean` | `true` |
-| variant | Skeleton variant | `'text' \| 'circular' \| 'rect'` | `'text'` |
+| --- | --- | --- | --- |
+| `variant` | Skeleton variant | `'text' \\| 'circular' \\| 'rectangular'` | `'text'` |
+| `width` | Placeholder width | `string \\| number` | `'100%'` |
+| `height` | Placeholder height | `string \\| number` | `'16px'` |
+| `lines` | Number of rows | `number` | `1` |
+| `active` | Animated loading state | `boolean` | `true` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `variant` | `'text' \\| 'circular' \\| 'rectangular'` | `'text'` |  |
+| `width` | `string \\| number` | `'100%'` |  |
+| `height` | `string \\| number` | `'16px'` |  |
+| `lines` | `number` | `1` |  |
+| `active` | `boolean` | `true` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `variant` | `String` | `'text'` |  |
+| `width` | `[String, Number]` | `'100%'` |  |
+| `height` | `[String, Number]` | `'16px'` |  |
+| `lines` | `Number` | `1` |  |
+| `active` | `Boolean` | `true` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `variant` | `'text' \| 'circular' \| 'rectangular'` | `'text'` |  |
+| `width` | `string \| number` | `'100%'` |  |
+| `height` | `string \| number` | `'16px'` |  |
+| `lines` | `number` | `1` |  |
+| `active` | `boolean` | `true` |  |
+
+<!-- api:end -->

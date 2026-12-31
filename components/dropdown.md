@@ -46,11 +46,43 @@ Dropdown menu component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| trigger | Trigger mode | `'hover' \| 'click'` | `'hover'` |
+| --- | --- | --- | --- |
+| `trigger` | Trigger mode | `'hover' \\| 'click'` | `'hover'` |
 
 ## Events
 
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | command | Item click | `@command` | `@command` | `onClick` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `trigger` | `'hover' \\| 'click'` | `'hover'` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `trigger` | `String` | `'hover'` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `trigger` | `'hover' \| 'click'` | `'hover'` |  |
+| `triggerContent` | `ReactNode` | - |  |
+| `children` | `ReactNode \| ((close: () => void) => ReactNode)` | - |  |
+
+<!-- api:end -->

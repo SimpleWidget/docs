@@ -43,11 +43,61 @@ An item for [Dropdown](/components/dropdown).
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `disabled` | Disabled state | `boolean` | `false` |
 
 ## Events
 
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | click | Item clicked | `@click` | `@click` | `onClick` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `disabled` | `boolean` | `false` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `click` | - |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `disabled` | `Boolean` | `false` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `click` | - |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `disabled` | `boolean` | `false` |  |
+| `onClick` | `() => void` | - |  |
+| `children` | `React.ReactNode` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onClick` | `() => void` |
+
+<!-- api:end -->

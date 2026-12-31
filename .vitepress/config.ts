@@ -33,6 +33,7 @@ export default defineConfig({
           text: 'Reference',
           items: [
             { text: 'Roadmap', link: '/guide/roadmap' },
+            { text: 'API Consistency', link: '/guide/api-consistency' },
             { text: 'Component Status', link: '/guide/status' },
             { text: 'Migration Guide', link: '/guide/migration' },
             { text: 'Contributing', link: '/guide/contributing' },

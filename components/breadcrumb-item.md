@@ -43,5 +43,37 @@ An entry for [Breadcrumb](/components/breadcrumb).
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| to | Target route; the last item is treated as the current page | `string` | - |
+| --- | --- | --- | --- |
+| `to` | Target route; the last item is treated as the current page | `string` | - |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `to` | `string` | - |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `to` | `String` | `''` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `to` | `string` | - |  |
+| `separator` | `string` | - |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

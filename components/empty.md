@@ -7,7 +7,7 @@ Empty state display.
 ::: details Vue3
 
 ```vue
-<SEmpty description="No data" />
+<SEmpty content="No data" />
 ```
 
 :::
@@ -15,7 +15,7 @@ Empty state display.
 ::: details Vue2
 
 ```vue
-<SEmpty description="No data" />
+<SEmpty content="No data" />
 ```
 
 :::
@@ -23,7 +23,7 @@ Empty state display.
 ::: details React
 
 ```tsx
-<SEmpty description="No data" />
+<SEmpty content="No data" />
 ```
 
 :::
@@ -31,6 +31,41 @@ Empty state display.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| image | Custom image URL | `string` | - |
-| description | Description text | `string` | `'No data'` |
+| --- | --- | --- | --- |
+| `content` | Empty state text | `string` | - |
+| `imageSize` | Image size | `string \\| number` | `60` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `content` | `string` | - |  |
+| `imageSize` | `string \\| number` | `60` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `content` | `String` | `''` |  |
+| `imageSize` | `[String, Number]` | `60` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `content` | `string` | `''` |  |
+| `imageSize` | `string \| number` | `60` |  |
+| `children` | `React.ReactNode` | - |  |
+| `footer` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

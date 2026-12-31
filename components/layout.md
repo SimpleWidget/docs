@@ -18,8 +18,8 @@ Layout container component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| direction | Direction | `'vertical' \| 'horizontal'` | `'horizontal'` |
+| --- | --- | --- | --- |
+| `direction` | Direction | `'horizontal' \\| 'vertical'` | `'horizontal'` |
 
 ## Sider Props
 
@@ -27,3 +27,34 @@ Layout container component.
 |------|-------------|------|---------|
 | width | Sider width | `string` | `'200px'` |
 | collapsible | Collapsible | `boolean` | `false` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `direction` | `'horizontal' \\| 'vertical'` | `'horizontal'` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `direction` | `String` | `'horizontal'` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

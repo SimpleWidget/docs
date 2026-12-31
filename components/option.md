@@ -72,10 +72,10 @@ An option for [Select](/components/select). Must be used as a direct child of `S
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| value | Option value | `string \| number` | - |
-| label | Display label; falls back to `value` | `string` | - |
-| disabled | Disabled state; also inherits the Select's `disabled` | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `value` | Option value | `string \\| number` | - |
+| `label` | Display label; falls back to `value` | `string` | - |
+| `disabled` | Disabled state; also inherits the Select's `disabled` | `boolean` | `false` |
 
 ## Events
 
@@ -84,3 +84,40 @@ Options emit selection through the parent Select rather than on their own — li
 | Name | Description | Vue3 | Vue2 | React |
 |------|-------------|------|------|-------|
 | change | Option selected | `@change` on `SSelect` | `@change` on `SSelect` | `onChange` on `SSelect` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `string \\| number` | - |  |
+| `label` | `string` | - |  |
+| `disabled` | `boolean` | `false` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `[String, Number]` | `''` |  |
+| `label` | `String` | `''` |  |
+| `disabled` | `Boolean` | `false` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `value` | `string \| number` | - | yes |
+| `label` | `string` | - |  |
+| `disabled` | `boolean` | `false` |  |
+| `children` | `React.ReactNode` | - |  |
+
+<!-- api:end -->

@@ -34,8 +34,35 @@ Icon component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| name | Icon name | `string` | - |
-| size | Icon size | `string \| number` | `'16'` |
-| color | Icon color | `string` | `'inherit'` |
-| spin | Rotating animation | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `name` | Icon name | `string` | - |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `name` | `string` | - | yes |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `name` | `String` | - | yes |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `name` | `string` | - | yes |
+
+<!-- api:end -->

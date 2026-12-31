@@ -34,6 +34,39 @@ Content separator line.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| direction | Separator direction | `'horizontal' \| 'vertical'` | `'horizontal'` |
-| contentPosition | Content position | `'left' \| 'center' \| 'right'` | `'center'` |
+| --- | --- | --- | --- |
+| `direction` | Separator direction | `'horizontal' \\| 'vertical'` | `'horizontal'` |
+| `color` | Divider color | `string` | `'#e0e0e0'` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `direction` | `'horizontal' \\| 'vertical'` | `'horizontal'` |  |
+| `color` | `string` | `'#e0e0e0'` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `direction` | `String` | `'horizontal'` |  |
+| `color` | `String` | `'#e0e0e0'` |  |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` |  |
+| `color` | `string` | `'#e0e0e0'` |  |
+
+<!-- api:end -->

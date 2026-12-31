@@ -46,7 +46,53 @@ Tree node component (used within STree).
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| label | Node label | `string` | - |
-| children | Child nodes | `object[]` | - |
-| disabled | Disabled state | `boolean` | `false` |
+| --- | --- | --- | --- |
+| `label` | Node label | `string` | - |
+| `nodeKey` | Unique identifier; falls back to the label | `string \\| number` | `undefined` |
+| `children` | Child nodes | `TreeNodeData[]` | `() => []` |
+| `disabled` | Disabled state | `boolean` | `false` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `label` | `string` | - | yes |
+| `nodeKey` | `string \\| number` | `undefined` |  |
+| `children` | `TreeNodeData[]` | `() => []` |  |
+| `disabled` | `boolean` | `false` |  |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `label` | `String` | `''` |  |
+| `children` | `Array as PropType<TreeNodeData[]>` | `() => []` |  |
+| `disabled` | `Boolean` | `false` |  |
+| `nodeKey` | `[String, Number]` | `undefined` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `toggle` | `this.nodeIdentifier, expanded` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `label` | `string` | - | yes |
+| `key` | `string` | - |  |
+| `disabled` | `boolean` | `false` |  |
+| `children` | `ReactNode` | - |  |
+
+<!-- api:end -->

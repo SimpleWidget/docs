@@ -9,7 +9,7 @@ Page navigation component.
 ```vue
 <SPagination
   :total="100"
-  v-model="currentPage"
+  v-model:current="currentPage"
   @change="handleChange"
 />
 ```
@@ -21,7 +21,7 @@ Page navigation component.
 ```vue
 <SPagination
   :total="100"
-  v-model="currentPage"
+  v-model:current="currentPage"
   @change="handleChange"
 />
 ```
@@ -33,7 +33,7 @@ Page navigation component.
 ```tsx
 <SPagination
   total={100}
-  currentPage={currentPage}
+  current={currentPage}
   onChange={handleChange}
 />
 ```
@@ -43,11 +43,12 @@ Page navigation component.
 ## Props
 
 | Name | Description | Type | Default |
-|------|-------------|------|---------|
-| modelValue / v-model / currentPage | Current page | `number` | `1` |
-| total | Total items | `number` | `0` |
-| pageSize | Items per page | `number` | `10` |
-| pageSizes | Page size options | `number[]` | `[10, 20, 50, 100]` |
+| --- | --- | --- | --- |
+| `total` | Total items | `number` | - |
+| `current` | Current page number | `number` | `1` |
+| `pageSize` | Items per page | `number` | `10` |
+| `pageSelect` | Page size options | `number[]` | `() => []` |
+| `showJumpSearch` | Show the jump-to-page input | `boolean` | `false` |
 
 ## Events
 
@@ -55,3 +56,72 @@ Page navigation component.
 |------|-------------|------|------|-------|
 | change | Page change | `@change` | `@change` | `onChange` |
 | sizeChange | Size change | `@sizeChange` | `@sizeChange` | `onSizeChange` |
+
+## API
+
+<!-- api:start -->
+
+### Vue 3
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `total` | `number` | - | yes |
+| `current` | `number` | `1` |  |
+| `pageSize` | `number` | `10` |  |
+| `pageSelect` | `number[]` | `() => []` |  |
+| `showJumpSearch` | `boolean` | `false` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:current` | `value: number` |
+| `change` | `value: number` |
+| `update:pageSize` | `value: number` |
+| `sizeChange` | `value: number` |
+
+### Vue 2
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `total` | `Number` | - | yes |
+| `current` | `Number` | `1` |  |
+| `pageSize` | `Number` | `10` |  |
+| `pageSelect` | `Array as PropType<number[]>` | `() => []` |  |
+| `showJumpSearch` | `Boolean` | `false` |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `update:current` | `page` |
+| `change` | `page` |
+| `update:pageSize` | `size` |
+| `sizeChange` | `size` |
+
+### React
+
+**Props**
+
+| Name | Type | Default | Required |
+| --- | --- | --- | --- |
+| `total` | `number` | - | yes |
+| `current` | `number` | `1` |  |
+| `pageSize` | `number` | - |  |
+| `pageSelect` | `number[]` | - |  |
+| `showJumpSearch` | `boolean` | `false` |  |
+| `onChange` | `(page: number) => void` | - |  |
+| `onSizeChange` | `(pageSize: number) => void` | - |  |
+
+**Events**
+
+| Name | Payload |
+| --- | --- |
+| `onChange` | `(page: number) => void` |
+| `onSizeChange` | `(pageSize: number) => void` |
+
+<!-- api:end -->
